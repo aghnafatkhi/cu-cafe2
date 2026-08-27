@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -16,6 +17,17 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,7 +51,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappUrl = "https://wa.me/6281111113446?text=Halo%20CU@CAFE,%20saya%20ingin%20reservasi";
+  
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  const whatsappUrl = siteConfig.links.whatsapp;
 
   return (
     <header
@@ -49,7 +72,7 @@ export default function Navbar() {
     >
       <div className="container mx-auto w-full flex items-center justify-between">
         {/* Brand */}
-        <Link href="#home" className="flex items-center gap-2 z-50">
+        <Link href="#home" className="flex items-center gap-2 z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal rounded-sm ring-offset-0">
           <div className="w-6 h-6 border border-pure-white flex items-center justify-center">
             <div className="w-2 h-2 bg-pure-white"></div>
           </div>
@@ -65,10 +88,10 @@ export default function Navbar() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`text-[10px] tracking-[0.2em] font-medium uppercase transition-opacity duration-200 ${
+                  className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal rounded-sm text-[10px] tracking-[0.2em] font-medium uppercase transition-opacity duration-200 ${
                     activeSection === link.href.substring(1)
                       ? "text-pure-white opacity-100"
-                      : "text-pure-white opacity-60 hover:opacity-100"
+                      : "text-pure-white opacity-60 hover:opacity-100 active:scale-95"
                   }`}
                 >
                   {link.name}
@@ -81,10 +104,10 @@ export default function Navbar() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`border border-pure-white px-5 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+            className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal rounded-sm border border-pure-white px-5 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
               isScrolled 
-                ? "bg-pure-white text-charcoal hover:bg-transparent hover:text-pure-white"
-                : "bg-transparent text-pure-white hover:bg-pure-white hover:text-charcoal"
+                ? "bg-pure-white text-charcoal hover:bg-transparent hover:text-pure-white active:scale-95"
+                : "bg-transparent text-pure-white hover:bg-pure-white hover:text-charcoal active:scale-95"
             }`}
           >
             Reservasi
@@ -93,9 +116,11 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-pure-white z-50 p-2"
+          className="md:hidden text-pure-white z-50 p-3 -mr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle Menu"
+          aria-label={isMobileMenuOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           {isMobileMenuOpen ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
         </button>
@@ -104,10 +129,14 @@ export default function Navbar() {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu navigasi"
               className="fixed inset-0 bg-charcoal z-40 flex flex-col items-center justify-center space-y-8"
             >
               <ul className="flex flex-col items-center space-y-6">
@@ -116,7 +145,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`text-2xl font-display uppercase tracking-wider ${
+                      className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal rounded-sm p-2 text-2xl font-display uppercase tracking-[0.1em] ${
                         activeSection === link.href.substring(1)
                           ? "text-pure-white"
                           : "text-warm-white/70"
@@ -131,10 +160,10 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 px-8 py-3 text-sm uppercase tracking-wider bg-pure-white text-charcoal hover:bg-warm-white transition-colors"
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal rounded-sm mt-8 flex items-center justify-center w-[240px] h-12 text-[11px] font-bold uppercase tracking-[0.2em] bg-pure-white text-charcoal hover:bg-warm-white transition-colors active:scale-95"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Reservasi via WhatsApp
+                Reservasi
               </a>
             </motion.div>
           )}

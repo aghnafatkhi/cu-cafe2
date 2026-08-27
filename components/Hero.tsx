@@ -1,10 +1,9 @@
 "use client";
-
-import { motion } from "motion/react";
+import { siteConfig } from "@/config/site";
 import Image from "next/image";
 
 export default function Hero() {
-  const whatsappUrl = "https://wa.me/6281111113446?text=Halo%20CU@CAFE,%20saya%20ingin%20reservasi";
+  const whatsappUrl = siteConfig.links.whatsapp;
 
   return (
     <section id="home" className="relative w-full h-screen min-h-[600px] flex items-center justify-center bg-charcoal overflow-hidden">
@@ -12,62 +11,48 @@ export default function Hero() {
       <div className="absolute inset-0 w-full h-full">
         <Image
           src="https://picsum.photos/seed/restaurant1/1920/1080"
-          alt="Editorial tabletop food photography"
+          alt="" aria-hidden="true"
           fill
           priority
-          className="object-cover object-center opacity-40 grayscale contrast-125"
+          sizes="100vw"
+          className="object-cover object-center opacity-40 grayscale contrast-125 transition-transform duration-1000"
           referrerPolicy="no-referrer"
         />
         {/* Dark overlay for contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-transparent" />
       </div>
-
       {/* Corner geometric decoration */}
       <div className="absolute top-8 left-8 w-16 h-16 border-t border-l border-pure-white/30 hidden md:block" />
       <div className="absolute bottom-8 right-8 w-16 h-16 border-b border-r border-pure-white/30 hidden md:block" />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 lg:px-12 max-w-7xl flex flex-col items-start text-left mt-16">
+      <div className="relative z-10 container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl flex flex-col items-start text-left mt-16 md:mt-24">
         
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-start"
-        >
+        <div className="flex flex-col items-start">
           <div className="w-12 h-[1px] bg-warm-white/50 mb-4" />
-          <span className="text-[10px] tracking-[0.5em] font-medium text-pure-white/60 uppercase mb-6">
+          <span className="text-[10px] tracking-[0.5em] font-medium text-pure-white/70 uppercase mb-6">
             Presented by Chicken Union
           </span>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="font-display text-5xl md:text-6xl lg:text-8xl text-pure-white max-w-3xl italic leading-[0.85] tracking-tight mb-6"
+        <h1
+          className="font-display text-[clamp(3rem,8vw,6rem)] leading-[0.9] text-pure-white max-w-3xl italic tracking-tight mb-6"
         >
-          Deliver the <br className="hidden md:block" /> world to <br className="hidden md:block" /> your table.
-        </motion.h1>
+          Satu meja, banyak rasa <br /> <span className="text-[clamp(1.5rem,4vw,3rem)] block mt-4 font-sans font-light not-italic tracking-normal text-pure-white/80">di CU@CAFE Kota Wisata</span>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-pure-white/70 text-sm font-light leading-relaxed max-w-sm mb-10"
+        <p
+          className="text-pure-white/70 text-[15px] sm:text-base font-light leading-relaxed max-w-sm mb-10"
         >
-          Casual Dining Experience — Modern & Chill hang out destination in the heart of Kota Wisata.
-        </motion.p>
+          Tempat makan santai di Kota Wisata untuk brunch, bersantap bersama keluarga, hingga nongkrong malam hari.
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6"
+        <div
+          className="flex flex-col sm:flex-row items-stretch sm:items-center w-full sm:w-auto space-y-4 sm:space-y-0 sm:space-x-6"
         >
           <a
             href="#menu"
-            className="px-8 py-3 bg-pure-white text-charcoal text-[10px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-warm-white w-full sm:w-auto text-center"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal rounded-sm flex items-center justify-center h-[48px] px-8 bg-pure-white text-charcoal text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-warm-white active:scale-95"
           >
             Lihat Menu
           </a>
@@ -75,11 +60,11 @@ export default function Hero() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-3 bg-transparent border border-pure-white text-pure-white text-[10px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-pure-white/10 w-full sm:w-auto text-center"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal rounded-sm flex items-center justify-center h-[48px] px-8 bg-transparent border border-pure-white text-pure-white text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-pure-white/10 active:scale-95"
           >
-            Reservasi via WhatsApp
+            Reservasi
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

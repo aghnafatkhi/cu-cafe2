@@ -3,10 +3,10 @@ export type MenuCategory =
   | "Pizza" 
   | "Sushi" 
   | "Salad" 
-  | "Kids Favourite" 
+  | "Menu Anak" 
   | "Main Signature" 
-  | "Choice of Side Dish"
-  | "Main People Favourite"
+  | "Side Dish"
+  | "Menu Favorit"
   | "Ramen, Soba & Noodle Soup"
   | "Dessert"
   | "Ice Cream"
@@ -51,46 +51,46 @@ export const menuData: MenuItem[] = [
   { id: "sa2", name: "Tuna Sesame", price: "42K", description: "Medium tuna coated with sesame seed, fresh mix salad, orange, green apple", category: "Salad" },
 
   // Kids Favourite
-  { id: "kf1", name: "Croissant Carbonara", price: "53K", description: "Croissant, butter, minced beef topping, cream sauce, salad oil, garlic", category: "Kids Favourite" },
-  { id: "kf2", name: "Croissant Scramble Egg", price: "55K", description: "Baked croissant, cheese sauce, creamy scrambled egg", category: "Kids Favourite" },
-  { id: "kf3", name: "Croissant Ice Cream", price: "35K", description: "Baked croissant, ice cream, strawberry sauce, chocolate sauce, caramel sauce", category: "Kids Favourite" },
-  { id: "kf4", name: "Baked Mac & Cheese", price: "36K", description: "Macaroni pasta, cheese sauce, minced beef, avocado guacamole, mozzarella cheese", category: "Kids Favourite" },
-  { id: "kf5", name: "Fried Chicken Cheese", price: "75K", description: "Crispy fried chicken fillet, french fries, mix salad, gravy sauce, cheese sauce", category: "Kids Favourite" },
-  { id: "kf6", name: "Fish and Chips", price: "65K", description: "Dory fish, soda batter mix, french fries, lemon dressing, tomato salsa, fresh mix salad", category: "Kids Favourite" },
+  { id: "kf1", name: "Croissant Carbonara", price: "53K", description: "Croissant, butter, minced beef topping, cream sauce, salad oil, garlic", category: "Menu Anak" },
+  { id: "kf2", name: "Croissant Scramble Egg", price: "55K", description: "Baked croissant, cheese sauce, creamy scrambled egg", category: "Menu Anak" },
+  { id: "kf3", name: "Croissant Ice Cream", price: "35K", description: "Baked croissant, ice cream, strawberry sauce, chocolate sauce, caramel sauce", category: "Menu Anak" },
+  { id: "kf4", name: "Baked Mac & Cheese", price: "36K", description: "Macaroni pasta, cheese sauce, minced beef, avocado guacamole, mozzarella cheese", category: "Menu Anak" },
+  { id: "kf5", name: "Fried Chicken Cheese", price: "75K", description: "Crispy fried chicken fillet, french fries, mix salad, gravy sauce, cheese sauce", category: "Menu Anak" },
+  { id: "kf6", name: "Fish and Chips", price: "65K", description: "Ikan dori berbalut adonan renyah, kentang goreng, lemon dressing, salsa tomat, dan salad segar.", category: "Menu Anak" },
 
   // Main Signature
-  { id: "ms1", name: "American Smoked Chicken", priceVariants: { "Whole": "116K", "Half": "71K", "Quarter": "46K" }, description: "24 hours marinated chicken with special sauce, smoked 6 hours with firewood", category: "Main Signature" },
-  { id: "ms2", name: "Portugese Peri-Peri Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Homemade peri-peri sauce through braising process, oven baked for slow cooking 2 hours", category: "Main Signature" },
-  { id: "ms3", name: "Italian Herb Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Fragrant herb and spice mix infused inside the chicken before oven baking", category: "Main Signature" },
-  { id: "ms4", name: "Indonesian Chicken", priceVariants: { "Whole": "116K", "Half": "77K", "Quarter": "46K" }, description: "Homemade local herb seasoning with sweet soy sauce and coriander seed, brushed with fragrant coconut oil, finished on hot grilled stove", category: "Main Signature" },
+  { id: "ms1", name: "American Smoked Chicken", priceVariants: { "Whole": "116K", "Half": "71K", "Quarter": "46K" }, description: "Dimarinasi selama 24 jam dengan bumbu spesial, lalu diasap perlahan selama 6 jam menggunakan kayu bakar.", category: "Main Signature" },
+  { id: "ms2", name: "Portugese Peri-Peri Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Dimasak lambat selama 2 jam di dalam oven dengan saus peri-peri khas yang dibuat secara homemade.", category: "Main Signature" },
+  { id: "ms3", name: "Italian Herb Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Campuran bumbu rempah wangi yang meresap ke dalam daging ayam sebelum dipanggang di oven.", category: "Main Signature" },
+  { id: "ms4", name: "Indonesian Chicken", priceVariants: { "Whole": "116K", "Half": "77K", "Quarter": "46K" }, description: "Bumbu rempah lokal dengan kecap manis dan ketumbar, dioles minyak kelapa murni, diselesaikan di atas panggangan.", category: "Main Signature" },
   
   // Choice of Side Dish
-  { id: "sd1", name: "Steam Rice", price: "8K", category: "Choice of Side Dish" },
-  { id: "sd2", name: "Hainan Rice", price: "8K", category: "Choice of Side Dish" },
-  { id: "sd3", name: "Mashed Potato", price: "9K", category: "Choice of Side Dish" },
-  { id: "sd4", name: "French Fries", price: "11K", category: "Choice of Side Dish" },
-  { id: "sd5", name: "Hash Brown", price: "15K", category: "Choice of Side Dish" },
-  { id: "sd6", name: "Singapore Hainan Breast", price: "68K", description: "Steamed Hainan chicken breast, kyuri, crispy garlic oil, steamed caisim, scallion, sesame oil", category: "Choice of Side Dish" }, // Notice this was formatted under Side Dish table in prompt, but has 68K price. I'll place it here or Main People Favourite. The prompt literally put it after Hash Brown. I'll keep it as Choice of Side Dish or maybe it's a standalone main. I'll keep it here as requested.
+  { id: "sd1", name: "Steam Rice", price: "8K", category: "Side Dish" },
+  { id: "sd2", name: "Hainan Rice", price: "8K", category: "Side Dish" },
+  { id: "sd3", name: "Mashed Potato", price: "9K", category: "Side Dish" },
+  { id: "sd4", name: "French Fries", price: "11K", category: "Side Dish" },
+  { id: "sd5", name: "Hash Brown", price: "15K", category: "Side Dish" },
+  { id: "sd6", name: "Singapore Hainan Breast", price: "68K", description: "Dada ayam rebus khas Hainan, timun Jepang, minyak bawang putih krispi, caisim, daun bawang, dan minyak wijen.", category: "Side Dish" }, // Notice this was formatted under Side Dish table in prompt, but has 68K price. I'll place it here or Main People Favourite. The prompt literally put it after Hash Brown. I'll keep it as Choice of Side Dish or maybe it's a standalone main. I'll keep it here as requested.
 
   // Main People Favourite
-  { id: "mpf1", name: "Polandian Onion Bagels", price: "58K", description: "Bagel bun, fried chicken fillet, truffle mayo, onion rings crumb, smoked cheese, salad, french fries", category: "Main People Favourite" },
-  { id: "mpf2", name: "Fish & Chips", price: "65K", description: "Dory fish, soda batter mix, french fries, lemon dressing, tomato salsa, fresh mix salad", category: "Main People Favourite" },
-  { id: "mpf3", name: "Rib Eyed Steak Meltique", price: "183K", description: "200gr rib eye beef cut, mashed potato, sauteed vegetable, mix salad, melted butter, choice of sauce", category: "Main People Favourite" },
-  { id: "mpf4", name: "Coffee Rub Steak", price: "185K", description: "Coffee rub marinated coating steak, bearnaise sauce, mashed potato, sauteed vegetable, mix fresh salad, choice of sauce", category: "Main People Favourite" },
-  { id: "mpf5", name: "Teishoku Curry Rice", price: "65K", description: "Fried chicken katsu style, homemade curry sauce, fried nori chips, steam rice, cheese sauce", category: "Main People Favourite" },
-  { id: "mpf6", name: "Beef Fat Fried Rice", price: "50K", description: "Marinated cube of beef fat, sliced beef, green chili paste, egg, emping crackers, tomato salsa, white rice", category: "Main People Favourite" },
-  { id: "mpf7", name: "Smoked Chicken Fried Rice", price: "48K", description: "White rice, coconut oil, red chili paste, sliced smoked chicken, egg, emping crackers, tomato salsa", category: "Main People Favourite" },
-  { id: "mpf8", name: "Classic Betawie Soup", price: "50K", description: "Umami local soup, coconut milk, beef slice, fried crispy beef lung, white rice, sambal, lime, emping crackers", category: "Main People Favourite" },
+  { id: "mpf1", name: "Polandian Onion Bagels", price: "58K", description: "Roti bagel, fillet ayam goreng, truffle mayo, remahan onion ring, keju asap, salad, dan kentang goreng.", category: "Menu Favorit" },
+  { id: "mpf2", name: "Fish & Chips", price: "65K", description: "Ikan dori berbalut adonan renyah, kentang goreng, lemon dressing, salsa tomat, dan salad segar.", category: "Menu Favorit" },
+  { id: "mpf3", name: "Rib Eyed Steak Meltique", price: "183K", description: "Potongan rib eye 200gr, kentang tumbuk, sayuran tumis, salad segar, mentega leleh, dan pilihan saus.", category: "Menu Favorit" },
+  { id: "mpf4", name: "Coffee Rub Steak", price: "185K", description: "Steak dengan baluran marinasi kopi, saus bearnaise, kentang tumbuk, sayuran tumis, salad segar, dan pilihan saus.", category: "Menu Favorit" },
+  { id: "mpf5", name: "Teishoku Curry Rice", price: "65K", description: "Ayam goreng katsu, saus kari homemade, keripik nori goreng, nasi putih, dan saus keju.", category: "Menu Favorit" },
+  { id: "mpf6", name: "Beef Fat Fried Rice", price: "50K", description: "Lemak sapi marinasi, irisan daging, sambal cabai hijau, telur, emping, salsa tomat, dan nasi putih.", category: "Menu Favorit" },
+  { id: "mpf7", name: "Smoked Chicken Fried Rice", price: "48K", description: "White rice, coconut oil, red chili paste, sliced smoked chicken, egg, emping crackers, tomato salsa", category: "Menu Favorit" },
+  { id: "mpf8", name: "Classic Betawie Soup", price: "50K", description: "Soto Betawi gurih dengan santan, irisan daging, paru sapi krispi, nasi putih, sambal, jeruk nipis, dan emping.", category: "Menu Favorit" },
 
   // Ramen, Soba & Noodle Soup
-  { id: "rs1", name: "Beef Negi Ramen", price: "49K", description: "Ramen soup stock, Japanese ramen noodle, short plate beef, steamed caisim, nori, soft boiled egg, scallion, garlic, katsuobushi, chive", category: "Ramen, Soba & Noodle Soup" },
+  { id: "rs1", name: "Beef Negi Ramen", price: "49K", description: "Kaldu ramen, mie ramen Jepang, daging sapi short plate, caisim, nori, telur rebus setengah matang, daun bawang, bawang putih, katsuobushi.", category: "Ramen, Soba & Noodle Soup" },
   { id: "rs2", name: "Chicken Ninniku Ramen", price: "46K", description: "Ramen soup stock, Japanese ramen noodle, seared chicken, chive, nori, katsuobushi, soft boiled egg, scallion, garlic, steamed caisim", category: "Ramen, Soba & Noodle Soup" },
   { id: "rs3", name: "Fish Nira Ramen", price: "46K", description: "Crispy chunk fried fish, steamed caisim, ramen soup stock, Japanese ramen noodle, soft boiled egg, katsuobushi, scallion, garlic", category: "Ramen, Soba & Noodle Soup" },
   { id: "rs4", name: "Tomorokoshi Soba", price: "46K", description: "Dry soba noodle, marinated seared chicken, scallion, egg yolk, corn kernel, miso, steamed caisim, katsuobushi, nori", category: "Ramen, Soba & Noodle Soup" },
   { id: "rs5", name: "Spicy Chiri Soba", price: "46K", description: "Minced chicken, spicy sambal miso paste, dry soba noodle, katsuobushi, steamed caisim, egg yolk, garlic, corn kernel", category: "Ramen, Soba & Noodle Soup" },
 
   // Dessert
-  { id: "d1", name: "Dulce De Leche Banana Pizza", price: "40K", description: "Banana fruit, dulce de leche sauce, cashew nut, mix cheese, ice cream", category: "Dessert" },
+  { id: "d1", name: "Dulce De Leche Banana Pizza", price: "40K", description: "Buah pisang, saus dulce de leche, kacang mede, campuran keju, disajikan dengan es krim.", category: "Dessert" },
   { id: "d2", name: "Strawberry Pannacotta", price: "42K", description: "Vanilla pannacotta, strawberry coulis, orange, honeycomb, strawberry fruit", category: "Dessert" },
   { id: "d3", name: "Banana Smoothies", price: "42K", description: "Fresh banana, yoghurt, fresh milk, chia seed, flax seed, coconut flakes, sunflower seed, lime", category: "Dessert" },
   { id: "d4", name: "Pinky Smoothies", price: "53K", description: "Fresh mix berries, rolled oats, chia seed, flaxseed, coconut flakes, lemon, fresh milk, yoghurt, sunflower seed", category: "Dessert" },

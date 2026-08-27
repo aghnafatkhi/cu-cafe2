@@ -5,28 +5,28 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section className="bg-warm-white py-20 md:py-32 w-full">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
+    <section className="bg-warm-white py-16 md:py-24 lg:py-32 w-full">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="flex flex-col space-y-6"
           >
-            <h2 className="font-display text-3xl md:text-5xl text-ink-black leading-tight italic">
-              A Journey of Taste, <br />
-              <span className="text-charcoal/70">Crafted for You</span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-ink-black leading-tight italic">
+              Tempat Bersantap, <br />
+              <span className="text-charcoal/70">Berkumpul & Berbagi Cerita</span>
             </h2>
             <div className="w-12 h-px bg-ink-black/30" />
-            <p className="text-ink-black/80 leading-relaxed text-lg">
-              Presented by Chicken Union, CU@CAFE membawa filosofi &quot;world cuisine&quot; ke tengah Kota Wisata. Kami bukan sekadar coffee shop; ini adalah destinasi casual dining di mana hidangan Western, Jepang, Italia, hingga Nusantara diracik dengan dedikasi tinggi.
+            <p className="text-ink-black/80 leading-relaxed text-[15px] sm:text-base lg:text-lg">
+              CU@CAFE membawa pilihan menu lintas cuisine ke tengah Kota Wisata. Kami menghadirkan tempat makan santai di mana hidangan Nusantara, Western, Jepang, hingga Italia dapat dinikmati bersama dalam satu meja.
             </p>
-            <p className="text-ink-black/80 leading-relaxed text-lg">
-              Dengan suasana yang homey, estetik, dan pencahayaan hangat, setiap sudut dirancang untuk momen berharga Anda—entah itu bekerja, bersantai, atau merayakan malam bersama orang terdekat.
+            <p className="text-ink-black/80 leading-relaxed text-[15px] sm:text-base lg:text-lg">
+              Dengan area indoor dan outdoor yang luas, live music, dan fasilitas lengkap, CU@CAFE dirancang untuk menemani waktu santai Anda—baik untuk WFC, makan malam keluarga, maupun berkumpul dengan teman.
             </p>
           </motion.div>
 
@@ -34,14 +34,15 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="relative w-full aspect-[4/3] md:aspect-square lg:aspect-[3/4]"
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+            className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4]"
           >
             <Image
               src="https://picsum.photos/seed/interior/800/1000"
-              alt="Cozy and aesthetic interior of CU@CAFE"
+              alt="Suasana interior CU@CAFE yang nyaman"
               fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
               referrerPolicy="no-referrer"
             />

@@ -1,18 +1,14 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import Link from "next/link";
 
-const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Menu", href: "#menu" },
-  { name: "Fasilitas", href: "#fasilitas" },
-  { name: "Lokasi", href: "#lokasi" },
-];
-
 export default function Footer() {
+  const whatsappUrl = siteConfig.links.whatsapp;
+  
   return (
     <footer className="bg-ink-black py-12 w-full text-pure-white border-t border-pure-white/5">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl flex flex-col md:flex-row items-center justify-between">
         
         <div className="mb-8 md:mb-0 text-center md:text-left">
           <Link href="#home" className="flex items-center gap-2 justify-center md:justify-start mb-2">
@@ -23,32 +19,35 @@ export default function Footer() {
               CU@CAFE
             </span>
           </Link>
-          <p className="text-pure-white/50 text-[10px] uppercase tracking-[0.2em] font-medium mt-4">
+          <p className="text-pure-white/70 text-[10px] uppercase tracking-[0.2em] font-medium mt-4">
             Presented by Chicken Union
           </p>
         </div>
 
-        <nav className="mb-8 md:mb-0">
-          <ul className="flex flex-wrap justify-center space-x-6 md:space-x-8">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className="text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200"
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mb-8 md:mb-0 flex flex-col items-center space-y-4">
+          <nav>
+            <ul className="flex flex-wrap justify-center gap-6">
+              <li><Link href="#home" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Home</Link></li>
+              <li><Link href="#menu" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Menu</Link></li>
+              <li><Link href="#fasilitas" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Fasilitas</Link></li>
+              <li><Link href="#lokasi" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Lokasi</Link></li>
+            </ul>
+          </nav>
+          <div className="flex space-x-6">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
+              WhatsApp
+            </a>
+            <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
+              Instagram
+            </a>
+          </div>
+        </div>
 
         <div className="text-center md:text-right">
-          <p className="text-pure-white/40 text-xs tracking-wider">
+          <p className="text-pure-white/60 text-[10px] uppercase tracking-widest">
             &copy; {new Date().getFullYear()} CU@CAFE. All rights reserved.
           </p>
         </div>
-
       </div>
     </footer>
   );

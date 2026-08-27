@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { siteConfig } from "@/config/site";
 import { 
   Wind, 
   Wifi, 
@@ -11,7 +12,7 @@ import {
   Mic, 
   Music, 
   Moon 
-} from "lucide-react"; // Using similar appropriate icons
+} from "lucide-react";
 
 const facilities = [
   { icon: <Wind size={28} strokeWidth={1} />, label: "Indoor & Outdoor" },
@@ -26,45 +27,45 @@ const facilities = [
 ];
 
 export default function Facilities() {
-  const whatsappEventUrl = "https://wa.me/6281111113446?text=Halo%20CU@CAFE,%20saya%20ingin%20info%20booking%20untuk%20private%20event";
+  const whatsappEventUrl = `https://wa.me/628111113446?text=${encodeURIComponent("Halo CU@CAFE, saya ingin info booking untuk private event")}`;
 
   return (
-    <section id="fasilitas" className="bg-charcoal py-20 md:py-32 w-full text-pure-white border-t border-pure-white/10">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
+    <section id="fasilitas" className="bg-charcoal py-16 md:py-24 lg:py-32 w-full text-pure-white border-t border-pure-white/10">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl">
         
         <div className="text-center mb-16">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="font-display text-3xl md:text-5xl leading-tight mb-4 italic"
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 italic"
           >
             Fasilitas & Suasana
           </motion.h2>
           <motion.div 
             initial={{ opacity: 0, width: 0 }}
             whileInView={{ opacity: 1, width: 48 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
             className="h-px bg-warm-white/30 mx-auto" 
           />
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-20">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-6 mb-20">
           {facilities.map((fac, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="flex flex-col items-center text-center space-y-4 p-4 border border-warm-white/10 rounded-none bg-deep-charcoal/50 hover:bg-deep-charcoal transition-colors duration-300"
+              className="flex flex-col items-center text-center space-y-3 p-2"
             >
-              <div className="text-warm-white/80">
+              <div className="text-warm-white/70 mb-1">
                 {fac.icon}
               </div>
-              <span className="text-sm font-medium tracking-wide text-warm-white/90">
+              <span className="text-[11px] uppercase tracking-wider font-medium text-warm-white/90">
                 {fac.label}
               </span>
             </motion.div>
@@ -73,25 +74,26 @@ export default function Facilities() {
 
         {/* Private Event CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="bg-pure-white text-charcoal p-8 md:p-12 flex flex-col md:flex-row items-center justify-between text-center md:text-left"
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mt-12 md:mt-20 border-t border-b border-pure-white/10 py-12 flex flex-col md:flex-row items-center justify-between text-center md:text-left"
         >
-          <div className="mb-6 md:mb-0 md:mr-8">
-            <h3 className="font-display text-2xl md:text-3xl font-bold mb-2 italic">Private Events & Gatherings</h3>
-            <p className="text-charcoal/80 font-light max-w-xl text-sm md:text-base leading-relaxed">
-              Rayakan momen spesial Anda bersama kami. Kami mengakomodasi perayaan ulang tahun, bridal shower, lamaran, hingga private party eksklusif dengan penataan ruangan yang dapat disesuaikan.
+          <div className="mb-8 md:mb-0 md:mr-8 max-w-2xl">
+            <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-warm-white/70 mb-4 block">Eksklusif</span>
+            <h3 className="font-display text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 italic">Acara Privat & Gathering</h3>
+            <p className="text-pure-white/70 font-light text-[15px] sm:text-base leading-relaxed">
+              Rayakan ulang tahun, arisan, hingga acara privat di CU@CAFE. Ruang VIP dan area makan kami dapat disesuaikan dengan kebutuhan acara Anda.
             </p>
           </div>
           <a
             href={whatsappEventUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 px-8 py-3 bg-charcoal text-pure-white text-[10px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-ink-black"
+            className="shrink-0 flex items-center justify-center w-full sm:w-auto h-12 px-8 border border-pure-white text-pure-white text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-pure-white hover:text-charcoal"
           >
-            Booking Event
+            Reservasi Event
           </a>
         </motion.div>
 

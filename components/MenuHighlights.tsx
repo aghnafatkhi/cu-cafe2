@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -9,40 +10,42 @@ const categories: MenuCategory[] = Array.from(new Set(menuData.map(item => item.
 
 export default function MenuHighlights() {
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("Main Signature");
-  const [isFullMenuOpen, setIsFullMenuOpen] = useState(false);
 
-  // Filter items for the active highlight category (max 4)
-  const highlightedItems = menuData.filter(item => item.category === activeCategory).slice(0, 4);
+  // Filter items for the active highlight category
+  const activeItems = menuData.filter(item => item.category === activeCategory);
 
   return (
-    <section id="menu" className="bg-warm-white py-20 md:py-32 w-full text-ink-black">
-      <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
+    <section id="menu" className="bg-warm-white py-16 md:py-24 lg:py-32 w-full text-ink-black relative">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-4xl">
         
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-5xl leading-tight mb-4 italic">Curated Selections</h2>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 italic">Jelajahi Menu</h2>
           <div className="w-12 h-px bg-ink-black/30 mx-auto" />
         </div>
 
-        {/* Category Chips */}
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 text-[10px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 border rounded-full ${
-                activeCategory === cat
-                  ? "bg-ink-black text-pure-white border-ink-black"
-                  : "bg-transparent text-ink-black border-ink-black/20 hover:border-ink-black/60"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Sticky Category Bar */}
+        <div className="sticky top-16 z-30 bg-warm-white/95 backdrop-blur-md pt-4 pb-4 -mx-6 px-6 md:mx-0 md:px-0 mb-8 border-b border-ink-black/5">
+          <div className="flex flex-row overflow-x-auto hide-scrollbar gap-2.5 snap-x snap-mandatory items-center">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                aria-pressed={activeCategory === cat}
+                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black focus-visible:ring-offset-2 focus-visible:ring-offset-warm-white min-h-[44px] shrink-0 snap-start px-5 py-2 text-[11px] tracking-[0.15em] font-bold uppercase transition-colors duration-200 border rounded-full whitespace-nowrap ${
+                  activeCategory === cat
+                    ? "bg-ink-black text-pure-white border-ink-black"
+                    : "bg-transparent text-ink-black/70 border-ink-black/20 hover:border-ink-black/50 active:scale-95"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Highlights List */}
-        <div className="min-h-[300px]">
+        {/* Menu List */}
+        <div className="min-h-[400px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
@@ -50,24 +53,27 @@ export default function MenuHighlights() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="flex flex-col space-y-8"
+              className="flex flex-col"
             >
-              {highlightedItems.map((item) => (
-                <div key={item.id} className="group relative flex flex-col md:flex-row md:items-baseline justify-between transition-transform duration-200 hover:scale-[1.01] bg-pure-white p-6 shadow-sm">
-                  <div className="flex-1 pr-4">
-                    <h3 className="font-display text-lg md:text-xl font-bold text-ink-black mb-1">{item.name}</h3>
+              {activeItems.map((item) => (
+                <div key={item.id} className="group flex flex-col sm:flex-row sm:items-start justify-between py-5 border-b border-ink-black/10 last:border-b-0 transition-opacity hover:opacity-70 gap-4">
+                  <div className="flex-1">
+                    <h3 className="font-display text-lg md:text-xl font-bold text-ink-black leading-tight mb-1.5">{item.name}</h3>
                     {item.description && (
-                      <p className="text-ink-black/60 text-sm font-light leading-relaxed">{item.description}</p>
+                      <p className="text-[14px] leading-snug text-ink-black/70 font-light">{item.description}</p>
                     )}
                   </div>
-                  <div className="mt-2 md:mt-0 shrink-0 text-right">
+                  <div className="shrink-0 text-left sm:text-right mt-1 sm:mt-0">
                     {item.price && (
-                      <span className="font-mono text-base font-medium">{item.price}</span>
+                      <span className="font-mono text-base font-medium text-ink-black">{item.price}</span>
                     )}
                     {item.priceVariants && (
-                      <div className="flex flex-col font-mono text-sm font-medium">
+                      <div className="flex flex-col font-mono text-[15px] font-medium text-ink-black space-y-1">
                         {Object.entries(item.priceVariants).map(([variant, price]) => (
-                          <span key={variant} className="text-ink-black/80">{variant}: {price}</span>
+                          <span key={variant} className="text-ink-black/90">
+                            <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-ink-black/70 mr-2">{variant}</span>
+                            {price}
+                          </span>
                         ))}
                       </div>
                     )}
@@ -78,75 +84,17 @@ export default function MenuHighlights() {
           </AnimatePresence>
         </div>
 
-        {/* Full Menu CTA */}
+        {/* CTA */}
         <div className="mt-16 text-center border-t border-ink-black/10 pt-12">
-          <button
-            onClick={() => setIsFullMenuOpen(!isFullMenuOpen)}
-            className="px-8 py-3.5 bg-ink-black text-pure-white text-sm uppercase tracking-wider transition-colors duration-200 hover:bg-charcoal"
+          <a
+            href={siteConfig.links.whatsappMenu}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black focus-visible:ring-offset-2 focus-visible:ring-offset-warm-white rounded-sm inline-flex items-center justify-center h-12 px-8 bg-ink-black text-pure-white text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-charcoal active:scale-95 w-full sm:w-auto"
           >
-            {isFullMenuOpen ? "Tutup Menu Lengkap" : "Lihat Menu Lengkap"}
-          </button>
+            Reservasi & Pesan Menu
+          </a>
         </div>
-
-        {/* Full Menu Accordion */}
-        <AnimatePresence>
-          {isFullMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="overflow-hidden mt-12"
-            >
-              <div className="space-y-16 py-8">
-                {categories.map((cat) => {
-                  const items = menuData.filter(i => i.category === cat);
-                  return (
-                    <div key={cat}>
-                      <h3 className="font-display text-2xl uppercase tracking-widest text-ink-black border-b border-ink-black/20 pb-2 mb-6">
-                        {cat}
-                      </h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                        {items.map((item) => (
-                          <div key={item.id} className="flex flex-col md:flex-row md:items-baseline justify-between">
-                            <div className="flex-1 pr-4">
-                              <h4 className="font-display text-base font-bold text-ink-black">{item.name}</h4>
-                              {item.description && (
-                                <p className="text-ink-black/60 text-xs font-light mt-1">{item.description}</p>
-                              )}
-                            </div>
-                            <div className="mt-1 md:mt-0 shrink-0 text-right">
-                              {item.price && (
-                                <span className="font-mono text-sm font-medium">{item.price}</span>
-                              )}
-                              {item.priceVariants && (
-                                <div className="flex flex-col font-mono text-xs font-medium">
-                                  {Object.entries(item.priceVariants).map(([variant, price]) => (
-                                    <span key={variant} className="text-ink-black/80">{variant} {price}</span>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-                <div className="text-center pt-8">
-                  <a
-                    href="https://wa.me/6281111113446?text=Halo%20CU@CAFE,%20saya%20mau%20lihat%20menu%20lengkap"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-8 py-3.5 border border-ink-black text-ink-black text-sm uppercase tracking-wider transition-colors duration-200 hover:bg-ink-black hover:text-pure-white"
-                  >
-                    Tanya Menu via WhatsApp
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
       </div>
     </section>
