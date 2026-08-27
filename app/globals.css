@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1D1D1B;
+  --color-deep-charcoal: #292A28;
+  --color-warm-white: #F7F5F0;
+  --color-pure-white: #FFFFFF;
+  --color-ink-black: #11110F;
+
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-warm-white);
+  color: var(--color-ink-black);
+}
