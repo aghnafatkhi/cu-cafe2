@@ -40,6 +40,26 @@ export default function MenuHighlights() {
     }
   };
 
+  // Handle category selection and auto-center the active category tab
+  const handleCategorySelect = (
+    cat: MenuCategory,
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    setActiveCategory(cat);
+
+    if (e.currentTarget && subCategoriesRef.current) {
+      const container = subCategoriesRef.current;
+      const button = e.currentTarget;
+      const targetScroll =
+        button.offsetLeft - container.clientWidth / 2 + button.clientWidth / 2;
+
+      container.scrollTo({
+        left: targetScroll,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+    }
+  };
+
   // Filter items for the active category
   const activeItems = menuData.filter((item) => item.category === activeCategory);
   const currentMeta = categoryMeta[activeCategory];
@@ -106,7 +126,7 @@ export default function MenuHighlights() {
               return (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={(e) => handleCategorySelect(cat, e)}
                   aria-pressed={isActive}
                   className={`min-h-[44px] flex items-center shrink-0 text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer relative pb-2.5 pt-0.5 border-b-2 ${
                     isActive
