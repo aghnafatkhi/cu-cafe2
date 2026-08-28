@@ -29,6 +29,66 @@ export const MENU_CATEGORIES = [
 
 export type MenuCategory = (typeof MENU_CATEGORIES)[number];
 
+export const FOOD_CATEGORIES: MenuCategory[] = [
+  "Main Signature",
+  "Steak & Beef",
+  "Grill / Indonesian",
+  "Fried Rice",
+  "Pasta",
+  "Ramen, Soba & Noodle",
+  "Noodle Family",
+  "Homemade Pizza",
+  "Nori Rolls",
+  "Soup",
+  "Salad & Vegetable",
+  "Sandwich & Burger",
+  "Open Toast",
+  "Appetizer",
+  "Snack Bites & Mix Platter",
+  "Kids Meals",
+  "Kids Favourite",
+  "Side Dish",
+  "Dessert",
+  "Ice Cream",
+];
+
+export const BEVERAGE_CATEGORIES: MenuCategory[] = [
+  "Signature Drinks",
+  "Hot Coffee",
+  "Iced Coffee",
+  "Hot Tea",
+  "Iced Tea",
+  "Soft Drinks & Mineral",
+];
+
+export const CATEGORY_DISPLAY_NAMES: Partial<Record<MenuCategory, string>> = {
+  "Grill / Indonesian": "Grill & Nusantara",
+  "Ramen, Soba & Noodle": "Mie, Ramen & Soba",
+  "Noodle Family": "Bakmi",
+  "Kids Meals": "Paket Anak",
+  "Kids Favourite": "Menu Anak",
+  "Snack Bites & Mix Platter": "Snack & Platter",
+};
+
+export interface CategoryMeta {
+  note?: string;
+}
+
+export const categoryMeta: Partial<Record<MenuCategory, CategoryMeta>> = {
+  "Steak & Beef": {
+    note: "Pilihan saus: BBQ Sauce · Black Pepper · Mushroom Creamy · Lemon Butter · Cheese · Mushroom Gravy (Extra sauce +15K)",
+  },
+  "Homemade Pizza": {
+    note: "Additional Extra Cheese +20K",
+  },
+  "Soup": {
+    note: "Disajikan dengan nasi putih dan sambal",
+  },
+  "Pasta": {
+    note: "Pilihan pasta: Spaghetti atau Penne",
+  },
+};
+
 export interface MenuItemAddon {
   name: string;
   price: string;
@@ -55,28 +115,28 @@ export const menuData: MenuItem[] = [
     name: "Portuguese Peri Peri Chicken",
     category: "Main Signature",
     priceVariants: { "Whole": "130K", "Half": "85K", "Quarter": "57K" },
-    description: "Ayam dimarinasi selama 24 jam dengan saus peri-peri khas.",
+    description: "Ayam dimarinasi selama 24 jam dengan bumbu saus peri-peri khas, dipanggang empuk.",
   },
   {
     id: "italian-herb-chicken",
     name: "Italian Herb Chicken",
     category: "Main Signature",
     priceVariants: { "Whole": "130K", "Half": "85K", "Quarter": "57K" },
-    description: "Ayam dengan campuran herbs dan spices, kemudian dipanggang.",
+    description: "Ayam panggang dengan racikan herba Italia aromatik dan rempah pilihan.",
   },
   {
     id: "american-smoked-chicken",
     name: "American Smoked Chicken",
     category: "Main Signature",
     priceVariants: { "Whole": "120K", "Half": "80K", "Quarter": "53.5K" },
-    description: "Ayam dimarinasi 24 jam lalu diasap selama sekitar 6 jam menggunakan kayu bakar.",
+    description: "Ayam dimarinasi 24 jam lalu diasap perlahan selama 6 jam dengan kayu bakar pilihan.",
   },
   {
     id: "indonesian-chicken",
     name: "Indonesian Chicken",
     category: "Main Signature",
     priceVariants: { "Whole": "120K", "Half": "80K", "Quarter": "53.5K" },
-    description: "Ayam dengan bumbu rempah lokal, kecap manis, ketumbar dan minyak kelapa sebelum dipanggang.",
+    description: "Ayam panggang dengan bumbu rempah Nusantara, kecap manis gurih, dan minyak kelapa.",
   },
 
   // ==========================================
@@ -87,24 +147,21 @@ export const menuData: MenuItem[] = [
     name: "Rib Eyed Steak Meltique",
     category: "Steak & Beef",
     price: "195K",
-    description: "200gr rib eye, mashed potato, sautéed vegetables, fresh salad, melted butter dan pilihan saus.",
-    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+    description: "Rib eye 200 g dengan mashed potato, sayuran tumis, salad segar, melted butter, dan pilihan saus.",
   },
   {
     id: "coffee-rub-steak",
     name: "Coffee Rub Steak",
     category: "Steak & Beef",
     price: "190K",
-    description: "Steak dengan coffee rub, mashed potato, sayuran, salad dan pilihan saus.",
-    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+    description: "Steak dengan baluran coffee rub khas, mashed potato, sayuran tumis, salad segar, dan pilihan saus.",
   },
   {
     id: "sirloin-steak-meltique",
     name: "Sirloin Steak Meltique",
     category: "Steak & Beef",
     price: "195K",
-    description: "Sirloin meltique, mashed potato, sayuran, salad dan pilihan saus.",
-    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+    description: "Sirloin meltique dengan mashed potato, sayuran tumis, salad segar, dan pilihan saus.",
   },
 
   // ==========================================
@@ -115,14 +172,14 @@ export const menuData: MenuItem[] = [
     name: "Grilled Ribs Cabe Ijo",
     category: "Grill / Indonesian",
     price: "125K",
-    description: "Grilled ribs dengan sambal cabai hijau, emping, nasi Hainan dan clear soup.",
+    description: "Iga bakar dengan sambal cabai hijau, emping renyah, nasi Hainan, dan kuah kaldu segar.",
   },
   {
     id: "daging-bakar-sambal-matah",
     name: "Daging Bakar Sambal Matah",
     category: "Grill / Indonesian",
     price: "57.5K",
-    description: "Daging sapi panggang dengan sambal matah, watercress dan acar.",
+    description: "Daging sapi panggang dengan sambal matah khas Bali, selada air, dan acar segar.",
   },
 
   // ==========================================
@@ -221,28 +278,28 @@ export const menuData: MenuItem[] = [
     name: "Pasta Carbonara",
     category: "Pasta",
     price: "69K",
-    description: "Saus krim, smoked beef/beef sausage dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+    description: "Saus krim gurih dengan smoked beef atau sosis sapi dan taburan keju parmesan.",
   },
   {
     id: "pasta-aglio-olio",
     name: "Aglio Olio",
     category: "Pasta",
     price: "68K",
-    description: "Bawang putih, olive oil, parmesan dan chili padi. Pilihan pasta: Spaghetti atau Penne.",
+    description: "Tumisan bawang putih wangi, olive oil, parmesan, dan potongan chili padi.",
   },
   {
     id: "pasta-chicken-pesto",
     name: "Chicken Pesto",
     category: "Pasta",
     price: "68K",
-    description: "Basil pesto, ayam dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+    description: "Saus pesto daun basil segar dengan potongan ayam dan taburan keju parmesan.",
   },
   {
     id: "pasta-bolognese-beef",
     name: "Bolognese Beef",
     category: "Pasta",
     price: "68K",
-    description: "Saus bolognese, minced beef dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+    description: "Saus bolognese klasik dengan daging sapi cincang dan taburan keju parmesan.",
   },
 
   // ==========================================
@@ -332,64 +389,56 @@ export const menuData: MenuItem[] = [
     name: "Beef & Mushroom Pesto Pizza",
     category: "Homemade Pizza",
     price: "63.5K",
-    description: "Basil pesto, homemade dough, tomato sauce, mozzarella, beef topping dan mushroom.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan adonan homemade, saus pesto basil, mozzarella leleh, potongan daging sapi, dan jamur.",
   },
   {
     id: "sambal-roa-pizza",
     name: "Sambal Roa Pizza",
     category: "Homemade Pizza",
     price: "57K",
-    description: "Homemade dough, mozzarella, tomato sauce, katsuobushi dan sambal roa.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan adonan homemade, mozzarella leleh, saus tomat, katsuobushi, dan sambal roa khas Manado.",
   },
   {
     id: "basil-tuna-pizza",
     name: "Basil Tuna Pizza",
     category: "Homemade Pizza",
     price: "57K",
-    description: "Homemade dough, mozzarella, basil leaf, tomato sauce dan tuna.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan adonan homemade, mozzarella, daun basil segar, saus tomat, dan suwiran tuna.",
   },
   {
     id: "cheesy-pizza",
     name: "Cheesy Pizza",
     category: "Homemade Pizza",
     price: "57K",
-    description: "Homemade dough, mozzarella dan tomato sauce.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza klasik dengan limpahan keju mozzarella leleh dan saus tomat homemade.",
   },
   {
     id: "grilled-chicken-pizza",
     name: "Grilled Chicken Pizza",
     category: "Homemade Pizza",
     price: "57K",
-    description: "Marinated chicken, homemade dough, tomato sauce dan mozzarella.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan topping ayam marinasi panggang, saus tomat, dan keju mozzarella.",
   },
   {
     id: "smoked-chicken-pizza",
     name: "Smoked Chicken Pizza",
     category: "Homemade Pizza",
     price: "57K",
-    description: "Homemade dough, tomato sauce, mozzarella, smoked chicken dan BBQ sauce.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan ayam asap, saus BBQ gurih, saus tomat homemade, dan keju mozzarella.",
   },
   {
     id: "dulce-de-leche-banana-pizza",
     name: "Dulce De Leche Banana",
     category: "Homemade Pizza",
     price: "53.5K",
-    description: "Homemade dough, caramel/dulce de leche, vanilla ice cream, nuts, cinnamon dan banana.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza manis dengan karamel dulce de leche, pisang, taburan kacang, kayu manis, dan es krim vanilla.",
   },
   {
     id: "grilled-sausaged-pizza",
     name: "Grilled Sausaged Pizza",
     category: "Homemade Pizza",
     price: "53.5K",
-    description: "Beef cocktail sausage, homemade dough, onion, tomato sauce dan mozzarella.",
-    note: "Additional Extra Cheese +20K",
+    description: "Pizza dengan sosis sapi cocktail, bawang bombay karamel, saus tomat, dan keju mozzarella.",
   },
 
   // ==========================================
@@ -400,35 +449,35 @@ export const menuData: MenuItem[] = [
     name: "Aburi Beef Rolls",
     category: "Nori Rolls",
     price: "56K",
-    description: "Smoked beef, Japanese rice, nori dan spicy sauce.",
+    description: "Roll nori isi daging sapi asap dan nasi Jepang dengan siraman saus pedas bakar.",
   },
   {
     id: "dynamite-rolls",
     name: "Dynamite Rolls",
     category: "Nori Rolls",
     price: "53K",
-    description: "Minced chicken, nori, batter mixture dan cheese sauce.",
+    description: "Roll nori isi ayam cincang krispi dengan limpahan saus keju gurih.",
   },
   {
     id: "maguro-rolls",
     name: "Maguro Rolls",
     category: "Nori Rolls",
     price: "50K",
-    description: "Tuna, nori, Japanese rice, wasabi dan gari.",
+    description: "Roll nori isi potongan tuna segar dan nasi Jepang, disajikan dengan wasabi dan gari.",
   },
   {
     id: "smoked-chicken-rolls",
     name: "Smoked Chicken Rolls",
     category: "Nori Rolls",
     price: "45K",
-    description: "Smoked chicken, Japanese rice, wasabi, gari dan spicy sauce.",
+    description: "Roll nori isi ayam asap dan nasi Jepang dengan sentuhan saus pedas.",
   },
   {
     id: "cheese-rolls",
     name: "Cheese Rolls",
     category: "Nori Rolls",
     price: "40K",
-    description: "Cheese sauce dan minced chicken topping.",
+    description: "Roll nori dengan siraman saus keju gurih dan topping ayam cincang.",
   },
 
   // ==========================================
@@ -439,28 +488,25 @@ export const menuData: MenuItem[] = [
     name: "Oxtail Soup",
     category: "Soup",
     price: "125K",
-    description: "Disajikan dengan nasi putih dan sambal.",
   },
   {
     id: "rawon-soup",
     name: "Rawon Soup",
     category: "Soup",
     price: "60K",
-    description: "Disajikan dengan nasi putih dan sambal.",
   },
   {
     id: "coto-makassar",
     name: "Coto Makassar",
     category: "Soup",
     price: "65K",
-    description: "Disajikan dengan nasi putih dan sambal.",
   },
   {
     id: "classic-soto-betawi",
     name: "Classic Soto Betawi",
     category: "Soup",
     price: "66K",
-    description: "Kuah santan, irisan daging sapi, paru sapi renyah, sambal, jeruk nipis dan emping. Disajikan dengan nasi putih.",
+    description: "Soto Betawi kuah santan gurih dengan irisan daging sapi, paru renyah, emping, sambal, dan perasan jeruk nipis.",
   },
 
   // ==========================================
@@ -483,14 +529,14 @@ export const menuData: MenuItem[] = [
     name: "Caisim with Gravy Sauce",
     category: "Salad & Vegetable",
     price: "35K",
-    description: "Steamed caisim, scrambled egg dan gravy sauce.",
+    description: "Sayur caisim kukus segar dengan telur orak-arik dan siraman saus gravy gurih.",
   },
   {
     id: "butter-pan-seared-mix-vegetable",
     name: "Butter Pan Seared Mix Vegetable",
     category: "Salad & Vegetable",
     price: "30K",
-    description: "Wild mushroom, baby bean, baby corn dan garlic butter.",
+    description: "Aneka jamur, buncis muda, dan jagung muda yang ditumis dengan butter bawang putih wangi.",
   },
 
   // ==========================================
@@ -501,21 +547,21 @@ export const menuData: MenuItem[] = [
     name: "Truffle Cream Mushroom Burger",
     category: "Sandwich & Burger",
     price: "75K",
-    description: "Brioche bun, onion ring, homemade beef patty dan french fries.",
+    description: "Roti brioche dengan beef patty homemade, saus jamur truffle, onion ring krispi, dan kentang goreng.",
   },
   {
     id: "crispy-tuna-sandwich",
     name: "Crispy Tuna Sandwich",
     category: "Sandwich & Burger",
     price: "50K",
-    description: "Crispy toast, tuna filling, basil pesto, cheese sauce dan french fries.",
+    description: "Roti panggang krispi isi tuna lezat, saus pesto basil, saus keju, dan kentang goreng.",
   },
   {
     id: "croque-monsieur",
     name: "Croque Monsieur",
     category: "Sandwich & Burger",
     price: "50K",
-    description: "Toast bread, crispy chicken, gravy sauce, cheese sauce, salad dan french fries.",
+    description: "Roti panggang isi ayam krispi, keju lumer, saus gravy gurih, salad segar, dan kentang goreng.",
   },
 
   // ==========================================
@@ -526,35 +572,35 @@ export const menuData: MenuItem[] = [
     name: "Cheesy Toast",
     category: "Open Toast",
     price: "30K",
-    description: "Roti panggang dengan keju dan telur mata sapi.",
+    description: "Roti panggang dengan keju lumer dan telur mata sapi.",
   },
   {
     id: "vegetable-toast",
     name: "Vegetable Toast",
     category: "Open Toast",
     price: "30K",
-    description: "Roti panggang dengan sayuran, keju dan telur mata sapi.",
+    description: "Roti panggang dengan sayuran segar, keju, dan telur mata sapi.",
   },
   {
     id: "pesto-toast",
     name: "Pesto Toast",
     category: "Open Toast",
     price: "30K",
-    description: "Roti panggang dengan jamur, keju, telur mata sapi dan pesto.",
+    description: "Roti panggang dengan tumisan jamur, keju, telur mata sapi, dan saus pesto basil.",
   },
   {
     id: "smoked-chicken-toast",
     name: "Smoked Chicken Toast",
     category: "Open Toast",
     price: "30K",
-    description: "Roti panggang dengan ayam asap, saus BBQ, keju dan telur mata sapi.",
+    description: "Roti panggang dengan ayam asap, saus BBQ gurih, keju, dan telur mata sapi.",
   },
   {
     id: "seafood-toast",
     name: "Seafood Toast",
     category: "Open Toast",
     price: "30K",
-    description: "Roti panggang dengan kani stick, baby crab, nori, keju dan telur mata sapi.",
+    description: "Roti panggang dengan kani stick, baby crab renyah, nori, keju, dan telur mata sapi.",
   },
 
   // ==========================================
@@ -565,56 +611,56 @@ export const menuData: MenuItem[] = [
     name: "Wild Mushroom Bruschetta",
     category: "Appetizer",
     price: "36K",
-    description: "Sourdough, olive oil, onion puree dan wild mushroom.",
+    description: "Roti sourdough panggang dengan olive oil, onion puree, dan tumisan aneka jamur.",
   },
   {
     id: "croissant-tuna",
     name: "Croissant Tuna",
     category: "Appetizer",
     price: "50K",
-    description: "Croissant dengan tuna topping dan fresh salad.",
+    description: "Croissant mentega renyah dengan isian tuna gurih dan salad segar.",
   },
   {
     id: "korean-gimmari",
     name: "Korean Gimmari",
     category: "Appetizer",
     price: "28K",
-    description: "Fried seaweed rolls.",
+    description: "Gorengan gulungan rumput laut krispi khas Korea dengan isian bihun kenyal.",
   },
   {
     id: "truffle-fries",
     name: "Truffle Fries",
     category: "Appetizer",
     price: "30K",
-    description: "French fries, truffle oil dan parsley.",
+    description: "Kentang goreng renyah dengan aroma minyak truffle dan taburan peterseli segar.",
   },
   {
     id: "grilled-corn-ribs",
     name: "Grilled Corn Ribs",
     category: "Appetizer",
     price: "25K",
-    description: "Corn ribs dengan BBQ sauce.",
+    description: "Potongan jagung bakar berkaramel dengan olesan saus BBQ manis gurih.",
   },
   {
     id: "spicy-baby-crab",
     name: "Spicy Baby Crab",
     category: "Appetizer",
     price: "27K",
-    description: "Baby crab, dried chili oil dan fresh lime.",
+    description: "Baby crab goreng krispi dengan minyak cabai kering aromatik dan perasan jeruk nipis.",
   },
   {
     id: "pempek",
     name: "Pempek",
     category: "Appetizer",
     price: "56K",
-    description: "Variasi pempek kapal selam, lenjer, adaan dan crispy, disajikan dengan cuko.",
+    description: "Piring campur pempek kapal selam, lenjer, adaan, dan krispi dengan kuah cuko autentik.",
   },
   {
     id: "elite-three-buns",
     name: "Elite Three Buns",
     category: "Appetizer",
     price: "45K",
-    description: "Brioche mini buns dengan crusted chicken dan beberapa pilihan saus.",
+    description: "Tiga roti brioche mini dengan ayam renyah dan aneka saus pilihan.",
   },
   {
     id: "bakwan-malang",
@@ -627,21 +673,21 @@ export const menuData: MenuItem[] = [
     name: "Tekwan",
     category: "Appetizer",
     price: "36K",
-    description: "Clear broth dengan bihun, jamur dan fishball.",
+    description: "Kuah kaldu bening dengan bakso ikan kenyal, bihun, jamur kuping, dan daun bawang.",
   },
   {
     id: "ngohiong-chicken",
     name: "Ngohiong Chicken",
     category: "Appetizer",
     price: "30K",
-    description: "Ngohiong chicken dengan chili oil.",
+    description: "Ayam gulung bumbu ngohiong khas aromatik dengan cocolan chili oil pedas gurih.",
   },
   {
     id: "suikiaw-soup",
     name: "Suikiaw Soup",
     category: "Appetizer",
     price: "25K",
-    description: "Chicken suikiaw dengan kuah kaldu ayam, minyak bawang putih goreng dan daun bawang.",
+    description: "Pangsit suikiaw ayam lembut dalam kuah kaldu ayam hangat, minyak bawang putih goreng, dan daun bawang.",
   },
 
   // ==========================================
@@ -658,7 +704,7 @@ export const menuData: MenuItem[] = [
     name: "Mix Platter 1",
     category: "Snack Bites & Mix Platter",
     price: "52.5K",
-    description: "French fries, onion ring, crispy fish, crispy chicken dan sosis.",
+    description: "Kombinasi kentang goreng, onion ring, ikan krispi, ayam krispi, dan sosis gurih.",
   },
   {
     id: "pisang-goreng",
@@ -801,28 +847,28 @@ export const menuData: MenuItem[] = [
     name: "Strawberry Pannacotta",
     category: "Dessert",
     price: "42K",
-    description: "Vanilla pannacotta, strawberry coulis, orange, honeycomb, strawberry fruit",
+    description: "Pannacotta vanilla lembut dengan strawberry coulis segar, madu sarang lebah, dan buah strawberry.",
   },
   {
     id: "banana-smoothies",
     name: "Banana Smoothies",
     category: "Dessert",
     price: "42K",
-    description: "Fresh banana, yoghurt, fresh milk, chia seed, flax seed, coconut flakes, sunflower seed, lime",
+    description: "Smoothies pisang segar, yoghurt, susu segar, chia seed, flax seed, kelapa parut panggang, dan perasan jeruk nipis.",
   },
   {
     id: "pinky-smoothies",
     name: "Pinky Smoothies",
     category: "Dessert",
     price: "53K",
-    description: "Fresh mix berries, rolled oats, chia seed, flaxseed, coconut flakes, lemon, fresh milk, yoghurt, sunflower seed",
+    description: "Smoothies aneka berry segar, oat, chia seed, flax seed, kelapa parut panggang, yoghurt, dan susu segar.",
   },
   {
     id: "tropical-dragon-fruit",
     name: "Tropical Dragon Fruit",
     category: "Dessert",
     price: "48K",
-    description: "Fresh purple dragon fruit, yoghurt, chia seed, rolled oats, flaxseed, sunflower seed, coconut flakes, fresh milk and yoghurt",
+    description: "Smoothies buah naga merah segar, oat, chia seed, biji bunga matahari, yoghurt, dan susu segar.",
   },
 
   // ==========================================
@@ -855,49 +901,49 @@ export const menuData: MenuItem[] = [
     name: "East Meet West",
     category: "Signature Drinks",
     price: "35K",
-    description: "Lychee, orange, apple juice, and lime",
+    description: "Perpaduan rasa buah leci, jeruk segar, jus apel, dan perasan jeruk nipis dingin.",
   },
   {
     id: "sd-es-kopi-pasar-lama",
     name: "Es Kopi Pasar Lama",
     category: "Signature Drinks",
     price: "35K",
-    description: "Strong coffee, condensed milk, evaporated milk, fresh milk",
+    description: "Kopi racikan pekat dengan kombinasi susu kental manis, susu evaporasi, dan susu segar.",
   },
   {
     id: "sd-supremacy-mojito",
     name: "Supremacy Mojito",
     category: "Signature Drinks",
     price: "35K",
-    description: "Fresh lime, mint leaf, superfruit syrup, lemonade, mixed fruits",
+    description: "Minuman soda mojito segar dengan daun mint, jeruk nipis, sirup superfruit, dan potongan buah.",
   },
   {
     id: "sd-space-jam-garden",
     name: "Space Jam Garden",
     category: "Signature Drinks",
     price: "35K",
-    description: "Pontianak orange and watermelon, served over ice",
+    description: "Kombinasi dingin menyegarkan antara jeruk Pontianak manis dan semangka segar.",
   },
   {
     id: "sd-balis-sunset",
     name: "Bali's Sunset",
     category: "Signature Drinks",
     price: "35K",
-    description: "Dragon fruit and pineapple",
+    description: "Perpaduan jus buah naga merah dan nanas tropis segar disajikan dingin.",
   },
   {
     id: "sd-zero-colada",
     name: "Zero Colada",
     category: "Signature Drinks",
     price: "35K",
-    description: "Pineapple juice, palm and coconut sugar, lime",
+    description: "Jus nanas tropis dipadu gula kelapa, gula aren, dan kesegaran jeruk nipis.",
   },
   {
     id: "sd-next-level-coffee",
     name: "Next Level Coffee",
     category: "Signature Drinks",
     price: "35K",
-    description: "Pour-over ground coffee with fresh coconut water",
+    description: "Kopi tubruk pour-over dengan seduhan air kelapa muda segar alami.",
   },
 
   // ==========================================

@@ -5,9 +5,9 @@ export default function Hero() {
   const whatsappUrl = siteConfig.links.whatsapp;
 
   return (
-    <section id="home" className="relative w-full min-h-[100svh] h-screen h-[100svh] flex items-center justify-center bg-charcoal overflow-hidden">
+    <section id="home" className="relative w-full min-h-[100svh] flex items-center justify-center bg-charcoal">
       {/* Background Image */}
-      <div className="absolute inset-0 w-full h-full" aria-hidden="true">
+      <div className="absolute inset-0 w-full h-full overflow-hidden" aria-hidden="true">
         <Image
           src="https://picsum.photos/seed/restaurant1/1920/1080"
           alt=""

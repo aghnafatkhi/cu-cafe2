@@ -3,18 +3,18 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Star } from "lucide-react";
 
-const reviews = [
+const highlightHighlights = [
   {
-    text: "Tempatnya nyaman banget buat WFC atau nongkrong lama. Pilihan makanannya juga banyak, steak-nya wajib coba.",
-    author: "Ulasan Google",
+    title: "Nyaman untuk berkumpul",
+    text: "Area yang nyaman untuk makan, WFC, atau menghabiskan waktu bersama teman dan keluarga.",
   },
   {
-    text: "Area parkirnya luas, ada bagian indoor dan outdoor. Kalau malam minggu ada live music jadi makin seru.",
-    author: "Ulasan Google",
+    title: "Pilihan menu beragam",
+    text: "Pilihan makanan dari menu Nusantara, steak, pasta, pizza, hingga menu Jepang.",
   },
   {
-    text: "Cocok bawa keluarga karena menunya macam-macam dari sushi sampai pasta. Tempatnya bersih dan mushollanya nyaman.",
-    author: "Ulasan Google",
+    title: "Fasilitas lengkap",
+    text: "Pilihan area indoor dan outdoor, parkir, musholla, live music, serta private room.",
   },
 ];
 
@@ -38,36 +38,33 @@ export default function Testimonials() {
               <Star key={i} size={28} fill="currentColor" strokeWidth={0} />
             ))}
           </div>
-          <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-4">4.9<span className="text-3xl md:text-5xl text-ink-black/60">/5</span></h2>
-          <p className="text-sm font-normal text-ink-black/70">
+          <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-3 tabular-nums">4.9<span className="text-3xl md:text-5xl text-ink-black/60">/5</span></h2>
+          <p className="text-sm font-normal text-ink-black/70 mb-2">
             Dari ulasan pelanggan di Google
           </p>
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-ink-black/50 mt-4">
+            Yang sering disukai pelanggan
+          </span>
         </motion.div>
 
-        {/* Reviews Grid */}
+        {/* Highlights Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 w-full">
-          {reviews.map((review, index) => (
+          {highlightHighlights.map((item, index) => (
             <motion.div
               key={index}
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut", delay: shouldReduceMotion ? 0 : index * 0.05 }}
-              className="flex flex-col justify-between py-6 border-b border-ink-black/10 md:border-b-0 md:border-r md:last:border-r-0 md:pr-12 last:border-b-0 last:pr-0"
+              className="flex flex-col justify-start py-6 border-b border-ink-black/10 md:border-b-0 md:border-r md:last:border-r-0 md:pr-12 last:border-b-0 last:pr-0"
             >
-              <div className="mb-8">
-                <div className="flex space-x-1 mb-6" aria-hidden="true">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="#1D1D1B" strokeWidth={0} />
-                  ))}
-                </div>
-                <p className="font-display text-lg leading-relaxed italic text-ink-black/90">
-                  &quot;{review.text}&quot;
-                </p>
-              </div>
-              <span className="text-xs font-medium text-ink-black/60">
-                — {review.author}
-              </span>
+              <div className="w-8 h-px bg-ink-black/30 mb-6" aria-hidden="true" />
+              <h3 className="font-display text-xl md:text-2xl font-bold text-ink-black mb-3 leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-[15px] leading-relaxed text-ink-black/75 font-light">
+                {item.text}
+              </p>
             </motion.div>
           ))}
         </div>

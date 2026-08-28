@@ -28,7 +28,7 @@ export const siteConfig = {
   url: productionUrl,
   ogImage: `${productionUrl}/opengraph-image`,
   links: {
-    instagram: "https://instagram.com/cuatcafe",
+    instagram: "https://instagram.com/cu.atcafe",
     whatsapp: createWhatsAppUrl(WHATSAPP_INTENTS.reservasi),
     whatsappMenu: createWhatsAppUrl(WHATSAPP_INTENTS.menu),
     whatsappEvent: createWhatsAppUrl(WHATSAPP_INTENTS.event),

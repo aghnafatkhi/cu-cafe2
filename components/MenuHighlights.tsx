@@ -3,58 +3,125 @@
 import { siteConfig } from "@/config/site";
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { menuData, MenuCategory, MENU_CATEGORIES } from "@/data/menu";
+import {
+  menuData,
+  MenuCategory,
+  FOOD_CATEGORIES,
+  BEVERAGE_CATEGORIES,
+  CATEGORY_DISPLAY_NAMES,
+  categoryMeta,
+} from "@/data/menu";
 
-// Get categories adhering to the defined category order
-const categories: MenuCategory[] = Array.from(
-  new Set(menuData.map((item) => item.category))
-).sort((a, b) => {
-  const indexA = MENU_CATEGORIES.indexOf(a);
-  const indexB = MENU_CATEGORIES.indexOf(b);
-  if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-  return 0;
-});
+type MenuType = "Makanan" | "Minuman";
 
 export default function MenuHighlights() {
   const shouldReduceMotion = useReducedMotion();
+  const [activeType, setActiveType] = useState<MenuType>("Makanan");
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("Main Signature");
 
-  // Filter items for the active highlight category
+  // Get current categories based on selected Level 1 type
+  const currentCategories = activeType === "Makanan" ? FOOD_CATEGORIES : BEVERAGE_CATEGORIES;
+
+  // Handle switching Level 1 type
+  const handleTypeChange = (type: MenuType) => {
+    setActiveType(type);
+    if (type === "Makanan") {
+      setActiveCategory("Main Signature");
+    } else {
+      setActiveCategory("Signature Drinks");
+    }
+  };
+
+  // Filter items for the active category
   const activeItems = menuData.filter((item) => item.category === activeCategory);
+  const currentMeta = categoryMeta[activeCategory];
+  const activeDisplayName = CATEGORY_DISPLAY_NAMES[activeCategory] || activeCategory;
 
   return (
     <section id="menu" className="bg-warm-white py-16 md:py-24 lg:py-32 w-full text-ink-black relative">
       <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-4xl">
         
         {/* Header */}
-        <div className="text-center mb-8 md:mb-12">
+        <div className="text-center mb-8 md:mb-10">
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 italic">Jelajahi Menu</h2>
           <div className="w-12 h-px bg-ink-black/30 mx-auto" />
         </div>
 
-        {/* Sticky Category Bar with Scroll Affordance */}
-        <div className="sticky top-16 z-30 bg-warm-white/95 backdrop-blur-md pt-3 pb-3 -mx-6 px-6 md:mx-0 md:px-0 mb-8 border-b border-ink-black/10">
+        {/* Level 1: Segmented Control (Makanan / Minuman) */}
+        <div className="flex justify-center mb-6">
           <div 
-            className="relative flex flex-row overflow-x-auto gap-2.5 snap-x snap-mandatory items-center py-1 scroll-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black focus-visible:ring-offset-2 rounded-sm"
+            className="inline-flex p-1 bg-ink-black/5 rounded-full border border-ink-black/10"
+            role="tablist"
+            aria-label="Pilihan tipe menu"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeType === "Makanan"}
+              onClick={() => handleTypeChange("Makanan")}
+              className={`min-h-[44px] px-7 py-2 text-[13px] sm:text-sm font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                activeType === "Makanan"
+                  ? "bg-ink-black text-pure-white shadow-sm"
+                  : "bg-transparent text-ink-black/70 hover:text-ink-black"
+              }`}
+            >
+              Makanan
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeType === "Minuman"}
+              onClick={() => handleTypeChange("Minuman")}
+              className={`min-h-[44px] px-7 py-2 text-[13px] sm:text-sm font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                activeType === "Minuman"
+                  ? "bg-ink-black text-pure-white shadow-sm"
+                  : "bg-transparent text-ink-black/70 hover:text-ink-black"
+              }`}
+            >
+              Minuman
+            </button>
+          </div>
+        </div>
+
+        {/* Level 2: Editorial Sub-Category Tabs */}
+        <div className="sticky top-16 z-30 bg-warm-white/95 backdrop-blur-md pt-2 pb-0 -mx-6 px-6 md:mx-0 md:px-0 mb-8 border-b border-ink-black/15">
+          <div 
+            className="relative flex flex-row overflow-x-auto gap-6 sm:gap-8 items-center py-1 scroll-smooth motion-reduce:scroll-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black rounded-sm no-scrollbar"
             tabIndex={0}
             aria-label="Kategori menu - geser horizontal untuk melihat kategori lainnya"
           >
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                aria-pressed={activeCategory === cat}
-                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black focus-visible:ring-offset-2 focus-visible:ring-offset-warm-white min-h-[44px] shrink-0 snap-start px-5 py-2.5 text-[11px] tracking-[0.15em] font-bold uppercase transition-colors duration-200 border rounded-full whitespace-nowrap cursor-pointer ${
-                  activeCategory === cat
-                    ? "bg-ink-black text-pure-white border-ink-black"
-                    : "bg-transparent text-ink-black/70 border-ink-black/20 hover:border-ink-black/60 hover:text-ink-black active:scale-95 motion-reduce:active:scale-100"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {currentCategories.map((cat) => {
+              const isActive = activeCategory === cat;
+              const displayName = CATEGORY_DISPLAY_NAMES[cat] || cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  aria-pressed={isActive}
+                  className={`min-h-[44px] flex items-center shrink-0 text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer relative pb-3 pt-1 border-b-2 ${
+                    isActive
+                      ? "text-ink-black border-ink-black font-semibold"
+                      : "text-ink-black/55 border-transparent hover:text-ink-black/90 hover:border-ink-black/30"
+                  }`}
+                >
+                  {displayName}
+                </button>
+              );
+            })}
           </div>
         </div>
+
+        {/* Category-Level Information Banner (if available) */}
+        {currentMeta?.note && (
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+            className="mb-6 px-4 py-3 bg-ink-black/[0.04] border-l-2 border-ink-black/50 text-[13px] sm:text-[14px] text-ink-black/80 font-normal leading-relaxed"
+          >
+            {currentMeta.note}
+          </motion.div>
+        )}
 
         {/* Menu List */}
         <div className="min-h-[400px]">
@@ -68,17 +135,15 @@ export default function MenuHighlights() {
               className="flex flex-col"
             >
               {activeItems.map((item) => (
-                <div key={item.id} className="group flex flex-col sm:flex-row sm:items-start justify-between py-5 border-b border-ink-black/10 last:border-b-0 transition-opacity hover:opacity-80 gap-4">
+                <div key={item.id} className="group flex flex-col sm:flex-row sm:items-start justify-between py-5 border-b border-ink-black/10 last:border-b-0 transition-opacity hover:opacity-85 gap-4">
                   <div className="flex-1">
-                    <h3 className="font-display text-lg md:text-xl font-bold text-ink-black leading-tight mb-1.5">{item.name}</h3>
+                    <h3 className="font-display text-lg md:text-xl font-bold text-ink-black leading-tight mb-1.5">
+                      {item.name}
+                    </h3>
                     {item.description && (
-                      <p className="text-[14px] leading-snug text-ink-black/70 font-light">{item.description}</p>
-                    )}
-                    {item.options && item.options.map((opt, idx) => (
-                      <p key={idx} className="text-[13px] leading-snug text-ink-black/60 italic mt-1.5">{opt}</p>
-                    ))}
-                    {item.note && (
-                      <p className="text-[12px] leading-snug text-ink-black/60 mt-1">{item.note}</p>
+                      <p className="text-[14px] leading-relaxed text-ink-black/75 font-light">
+                        {item.description}
+                      </p>
                     )}
                     {item.addons && item.addons.length > 0 && (
                       <div className="mt-2.5 flex flex-wrap items-center gap-2">
