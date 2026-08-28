@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
 export default function About() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="bg-warm-white py-16 md:py-24 lg:py-32 w-full">
       <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl">
@@ -11,10 +13,10 @@ export default function About() {
           
           {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
             className="flex flex-col space-y-6"
           >
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-ink-black leading-tight italic">
@@ -32,10 +34,10 @@ export default function About() {
 
           {/* Image */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut", delay: shouldReduceMotion ? 0 : 0.15 }}
             className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4]"
           >
             <Image

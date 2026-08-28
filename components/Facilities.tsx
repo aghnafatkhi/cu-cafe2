@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { 
   Wind, 
@@ -16,7 +16,7 @@ import {
 
 const facilities = [
   { icon: <Wind size={28} strokeWidth={1} />, label: "Indoor & Outdoor" },
-  { icon: <Wifi size={28} strokeWidth={1} />, label: "Free WiFi" },
+  { icon: <Wifi size={28} strokeWidth={1} />, label: "WiFi Gratis" },
   { icon: <Car size={28} strokeWidth={1} />, label: "Area Parkir" },
   { icon: <ShoppingBag size={28} strokeWidth={1} />, label: "Takeaway" },
   { icon: <CalendarCheck size={28} strokeWidth={1} />, label: "Reservasi" },
@@ -27,7 +27,8 @@ const facilities = [
 ];
 
 export default function Facilities() {
-  const whatsappEventUrl = `https://wa.me/628111113446?text=${encodeURIComponent("Halo CU@CAFE, saya ingin info booking untuk private event")}`;
+  const shouldReduceMotion = useReducedMotion();
+  const whatsappEventUrl = siteConfig.links.whatsappEvent;
 
   return (
     <section id="fasilitas" className="bg-charcoal py-16 md:py-24 lg:py-32 w-full text-pure-white border-t border-pure-white/10">
@@ -35,19 +36,19 @@ export default function Facilities() {
         
         <div className="text-center mb-16">
           <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
             className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 italic"
           >
             Fasilitas & Suasana
           </motion.h2>
           <motion.div 
-            initial={{ opacity: 0, width: 0 }}
-            whileInView={{ opacity: 1, width: 48 }}
+            initial={shouldReduceMotion ? { opacity: 1, width: 48 } : { opacity: 0, width: 0 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, width: 48 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut", delay: shouldReduceMotion ? 0 : 0.1 }}
             className="h-px bg-warm-white/30 mx-auto" 
           />
         </div>
@@ -56,16 +57,16 @@ export default function Facilities() {
           {facilities.map((fac, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : index * 0.02 }}
               className="flex flex-col items-center text-center space-y-3 p-2"
             >
-              <div className="text-warm-white/70 mb-1">
+              <div className="text-warm-white/70 mb-1" aria-hidden="true">
                 {fac.icon}
               </div>
-              <span className="text-[11px] uppercase tracking-wider font-medium text-warm-white/90">
+              <span className="text-xs sm:text-[13px] font-medium text-warm-white/90">
                 {fac.label}
               </span>
             </motion.div>
@@ -74,15 +75,14 @@ export default function Facilities() {
 
         {/* Private Event CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
           className="mt-12 md:mt-20 border-t border-b border-pure-white/10 py-12 flex flex-col md:flex-row items-center justify-between text-center md:text-left"
         >
           <div className="mb-8 md:mb-0 md:mr-8 max-w-2xl">
-            <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-warm-white/70 mb-4 block">Eksklusif</span>
-            <h3 className="font-display text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 italic">Acara Privat & Gathering</h3>
+            <h3 className="font-display text-2xl md:text-3xl lg:text-4xl leading-tight mb-3 italic">Acara Privat & Gathering</h3>
             <p className="text-pure-white/70 font-light text-[15px] sm:text-base leading-relaxed">
               Rayakan ulang tahun, arisan, hingga acara privat di CU@CAFE. Ruang VIP dan area makan kami dapat disesuaikan dengan kebutuhan acara Anda.
             </p>
@@ -91,7 +91,7 @@ export default function Facilities() {
             href={whatsappEventUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 flex items-center justify-center w-full sm:w-auto h-12 px-8 border border-pure-white text-pure-white text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-pure-white hover:text-charcoal"
+            className="shrink-0 flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 border border-pure-white text-pure-white text-[11px] tracking-[0.2em] font-bold uppercase transition-colors duration-200 hover:bg-pure-white hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal rounded-sm"
           >
             Reservasi Event
           </a>

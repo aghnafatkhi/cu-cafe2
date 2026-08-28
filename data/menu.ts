@@ -1,142 +1,1042 @@
-export type MenuCategory = 
-  | "Bites" 
-  | "Pizza" 
-  | "Sushi" 
-  | "Salad" 
-  | "Menu Anak" 
-  | "Main Signature" 
-  | "Side Dish"
-  | "Menu Favorit"
-  | "Ramen, Soba & Noodle Soup"
-  | "Dessert"
-  | "Ice Cream"
-  | "Signature Drinks"
-  | "Hot Coffee"
-  | "Iced Coffee"
-  | "Hot Tea"
-  | "Iced Tea"
-  | "Soft Drinks & Mineral";
+export const MENU_CATEGORIES = [
+  "Main Signature",
+  "Steak & Beef",
+  "Grill / Indonesian",
+  "Fried Rice",
+  "Pasta",
+  "Ramen, Soba & Noodle",
+  "Noodle Family",
+  "Homemade Pizza",
+  "Nori Rolls",
+  "Soup",
+  "Salad & Vegetable",
+  "Sandwich & Burger",
+  "Open Toast",
+  "Appetizer",
+  "Snack Bites & Mix Platter",
+  "Kids Meals",
+  "Kids Favourite",
+  "Side Dish",
+  "Dessert",
+  "Ice Cream",
+  "Signature Drinks",
+  "Hot Coffee",
+  "Iced Coffee",
+  "Hot Tea",
+  "Iced Tea",
+  "Soft Drinks & Mineral",
+] as const;
+
+export type MenuCategory = (typeof MENU_CATEGORIES)[number];
+
+export interface MenuItemAddon {
+  name: string;
+  price: string;
+}
 
 export interface MenuItem {
   id: string;
   name: string;
-  price?: string; // e.g. "36K"
-  priceVariants?: { [key: string]: string }; // e.g. { "Whole": "116K", "Half": "71K", "Quarter": "46K" }
-  description?: string;
   category: MenuCategory;
+  price?: string;
+  priceVariants?: Record<string, string>;
+  description?: string;
+  addons?: MenuItemAddon[];
+  options?: string[];
+  note?: string;
 }
 
 export const menuData: MenuItem[] = [
-  // Bites
-  { id: "b1", name: "Wild Mushroom Bruschetta", price: "36K", description: "Slice of sourdough, olive oil, garlic, mix wild mushroom", category: "Bites" },
-  { id: "b2", name: "Chicken Charkway", price: "44K", description: "Fried cakwe topped with minced chicken, sriracha aioli dressing, white sesame", category: "Bites" },
-  { id: "b3", name: "Elite Three Buns", price: "45K", description: "Brioche mini buns, crusted chicken, 3 flavour sauce", category: "Bites" },
-  { id: "b4", name: "Chicken Gyoza", price: "33K", description: "Gyoza, sesame sauce, chili padi, chive", category: "Bites" },
-  { id: "b5", name: "Truffle Fries", price: "30K", description: "French fries, truffle oil, chopped parsley", category: "Bites" },
-  
-  // Pizza
-  { id: "p1", name: "Cheesy Pizza", price: "43K", description: "Homemade dough pizza, cheddar cheese, mozzarella cheese, tomato sauce", category: "Pizza" },
-  { id: "p2", name: "Grilled Chicken Pizza", price: "45K", description: "Marinated chunk chicken, homemade dough pizza, tomato sauce, mozzarella cheese", category: "Pizza" },
-  { id: "p3", name: "Grilled Sausages Pizza", price: "37K", description: "Beef cocktail sausages, homemade dough pizza, onion, scallion, tomato sauce, mozzarella cheese", category: "Pizza" },
-  { id: "p4", name: "Beef & Mushroom Pesto Pizza", price: "45K", description: "Homemade basil pesto, beef topping, mix wild mushroom, onion, tomato sauce, homemade dough pizza, mozzarella cheese", category: "Pizza" },
-  { id: "p5", name: "Smoked Chicken Pizza", price: "43K", description: "Dough pizza, sliced smoked chicken, mozzarella cheese, BBQ sauce", category: "Pizza" },
+  // ==========================================
+  // 01. MAIN SIGNATURE
+  // ==========================================
+  {
+    id: "portuguese-peri-peri-chicken",
+    name: "Portuguese Peri Peri Chicken",
+    category: "Main Signature",
+    priceVariants: { "Whole": "130K", "Half": "85K", "Quarter": "57K" },
+    description: "Ayam dimarinasi selama 24 jam dengan saus peri-peri khas.",
+  },
+  {
+    id: "italian-herb-chicken",
+    name: "Italian Herb Chicken",
+    category: "Main Signature",
+    priceVariants: { "Whole": "130K", "Half": "85K", "Quarter": "57K" },
+    description: "Ayam dengan campuran herbs dan spices, kemudian dipanggang.",
+  },
+  {
+    id: "american-smoked-chicken",
+    name: "American Smoked Chicken",
+    category: "Main Signature",
+    priceVariants: { "Whole": "120K", "Half": "80K", "Quarter": "53.5K" },
+    description: "Ayam dimarinasi 24 jam lalu diasap selama sekitar 6 jam menggunakan kayu bakar.",
+  },
+  {
+    id: "indonesian-chicken",
+    name: "Indonesian Chicken",
+    category: "Main Signature",
+    priceVariants: { "Whole": "120K", "Half": "80K", "Quarter": "53.5K" },
+    description: "Ayam dengan bumbu rempah lokal, kecap manis, ketumbar dan minyak kelapa sebelum dipanggang.",
+  },
 
-  // Sushi
-  { id: "s1", name: "Maguro Rolls", price: "50K", description: "Tuna fish, nori, kyuri, Japanese rice, wasabi and gari", category: "Sushi" },
-  { id: "s2", name: "Dynamite Rolls", price: "53K", description: "Minced chicken, nori, batter mixture, cheese sauce, wasabi and gari", category: "Sushi" },
-  { id: "s3", name: "Aburi Beef Rolls", price: "56K", description: "Smoked beef, Japanese rice, nori, spicy sriracha aioli, kyuri, wasabi and gari", category: "Sushi" },
+  // ==========================================
+  // 02. STEAK & BEEF
+  // ==========================================
+  {
+    id: "rib-eyed-steak-meltique",
+    name: "Rib Eyed Steak Meltique",
+    category: "Steak & Beef",
+    price: "195K",
+    description: "200gr rib eye, mashed potato, sautéed vegetables, fresh salad, melted butter dan pilihan saus.",
+    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+  },
+  {
+    id: "coffee-rub-steak",
+    name: "Coffee Rub Steak",
+    category: "Steak & Beef",
+    price: "190K",
+    description: "Steak dengan coffee rub, mashed potato, sayuran, salad dan pilihan saus.",
+    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+  },
+  {
+    id: "sirloin-steak-meltique",
+    name: "Sirloin Steak Meltique",
+    category: "Steak & Beef",
+    price: "195K",
+    description: "Sirloin meltique, mashed potato, sayuran, salad dan pilihan saus.",
+    options: ["Pilihan saus: BBQ Sauce, Black Pepper, Mushroom Creamy, Lemon Butter, Cheese, Mushroom Gravy (Extra Sauce +15K)"],
+  },
 
-  // Salad
-  { id: "sa1", name: "Imperial Caesar", price: "59K", description: "Homemade Caesar dressing, fresh baby romaine, garlic bread, pan-seared sliced chicken, julienne smoked beef", category: "Salad" },
-  { id: "sa2", name: "Tuna Sesame", price: "42K", description: "Medium tuna coated with sesame seed, fresh mix salad, orange, green apple", category: "Salad" },
+  // ==========================================
+  // 03. GRILL / INDONESIAN
+  // ==========================================
+  {
+    id: "grilled-ribs-cabe-ijo",
+    name: "Grilled Ribs Cabe Ijo",
+    category: "Grill / Indonesian",
+    price: "125K",
+    description: "Grilled ribs dengan sambal cabai hijau, emping, nasi Hainan dan clear soup.",
+  },
+  {
+    id: "daging-bakar-sambal-matah",
+    name: "Daging Bakar Sambal Matah",
+    category: "Grill / Indonesian",
+    price: "57.5K",
+    description: "Daging sapi panggang dengan sambal matah, watercress dan acar.",
+  },
 
-  // Kids Favourite
-  { id: "kf1", name: "Croissant Carbonara", price: "53K", description: "Croissant, butter, minced beef topping, cream sauce, salad oil, garlic", category: "Menu Anak" },
-  { id: "kf2", name: "Croissant Scramble Egg", price: "55K", description: "Baked croissant, cheese sauce, creamy scrambled egg", category: "Menu Anak" },
-  { id: "kf3", name: "Croissant Ice Cream", price: "35K", description: "Baked croissant, ice cream, strawberry sauce, chocolate sauce, caramel sauce", category: "Menu Anak" },
-  { id: "kf4", name: "Baked Mac & Cheese", price: "36K", description: "Macaroni pasta, cheese sauce, minced beef, avocado guacamole, mozzarella cheese", category: "Menu Anak" },
-  { id: "kf5", name: "Fried Chicken Cheese", price: "75K", description: "Crispy fried chicken fillet, french fries, mix salad, gravy sauce, cheese sauce", category: "Menu Anak" },
-  { id: "kf6", name: "Fish and Chips", price: "65K", description: "Ikan dori berbalut adonan renyah, kentang goreng, lemon dressing, salsa tomat, dan salad segar.", category: "Menu Anak" },
+  // ==========================================
+  // 04. FRIED RICE
+  // ==========================================
+  {
+    id: "prawn-fried-rice",
+    name: "Prawn Fried Rice",
+    category: "Fried Rice",
+    price: "55K",
+  },
+  {
+    id: "butter-chicken-fried-rice",
+    name: "Butter Chicken Fried Rice",
+    category: "Fried Rice",
+    price: "47.5K",
+  },
+  {
+    id: "sambal-matah-fried-rice",
+    name: "Sambal Matah Fried Rice",
+    category: "Fried Rice",
+    price: "40K",
+  },
+  {
+    id: "smoked-chicken-fried-rice",
+    name: "Smoked Chicken Fried Rice",
+    category: "Fried Rice",
+    price: "52.5K",
+  },
+  {
+    id: "ngohiong-fried-rice",
+    name: "Ngohiong Fried Rice",
+    category: "Fried Rice",
+    price: "40K",
+  },
+  {
+    id: "oxtail-fried-rice",
+    name: "Oxtail Fried Rice",
+    category: "Fried Rice",
+    price: "75K",
+  },
+  {
+    id: "beef-fat-fried-rice",
+    name: "Beef Fat Fried Rice",
+    category: "Fried Rice",
+    price: "57.5K",
+  },
+  {
+    id: "tomyam-fried-rice",
+    name: "Tomyam Fried Rice",
+    category: "Fried Rice",
+    price: "50K",
+  },
+  {
+    id: "nasi-goreng-aceh",
+    name: "Nasi Goreng Aceh",
+    category: "Fried Rice",
+    price: "50K",
+  },
+  {
+    id: "sambal-roa-fried-rice",
+    name: "Sambal Roa Fried Rice",
+    category: "Fried Rice",
+    price: "50K",
+  },
+  {
+    id: "padang-fried-rice",
+    name: "Padang Fried Rice",
+    category: "Fried Rice",
+    price: "48K",
+  },
+  {
+    id: "teri-kacang-fried-rice",
+    name: "Teri Kacang Fried Rice",
+    category: "Fried Rice",
+    price: "49K",
+  },
+  {
+    id: "balachan-fried-rice",
+    name: "Balachan Fried Rice",
+    category: "Fried Rice",
+    price: "65K",
+  },
+  {
+    id: "japanese-hamburg-fried-rice",
+    name: "Japanese Hamburg Fried Rice",
+    category: "Fried Rice",
+    price: "80K",
+  },
 
-  // Main Signature
-  { id: "ms1", name: "American Smoked Chicken", priceVariants: { "Whole": "116K", "Half": "71K", "Quarter": "46K" }, description: "Dimarinasi selama 24 jam dengan bumbu spesial, lalu diasap perlahan selama 6 jam menggunakan kayu bakar.", category: "Main Signature" },
-  { id: "ms2", name: "Portugese Peri-Peri Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Dimasak lambat selama 2 jam di dalam oven dengan saus peri-peri khas yang dibuat secara homemade.", category: "Main Signature" },
-  { id: "ms3", name: "Italian Herb Chicken", priceVariants: { "Whole": "124K", "Half": "78K", "Quarter": "46K" }, description: "Campuran bumbu rempah wangi yang meresap ke dalam daging ayam sebelum dipanggang di oven.", category: "Main Signature" },
-  { id: "ms4", name: "Indonesian Chicken", priceVariants: { "Whole": "116K", "Half": "77K", "Quarter": "46K" }, description: "Bumbu rempah lokal dengan kecap manis dan ketumbar, dioles minyak kelapa murni, diselesaikan di atas panggangan.", category: "Main Signature" },
-  
-  // Choice of Side Dish
-  { id: "sd1", name: "Steam Rice", price: "8K", category: "Side Dish" },
-  { id: "sd2", name: "Hainan Rice", price: "8K", category: "Side Dish" },
-  { id: "sd3", name: "Mashed Potato", price: "9K", category: "Side Dish" },
-  { id: "sd4", name: "French Fries", price: "11K", category: "Side Dish" },
-  { id: "sd5", name: "Hash Brown", price: "15K", category: "Side Dish" },
-  { id: "sd6", name: "Singapore Hainan Breast", price: "68K", description: "Dada ayam rebus khas Hainan, timun Jepang, minyak bawang putih krispi, caisim, daun bawang, dan minyak wijen.", category: "Side Dish" }, // Notice this was formatted under Side Dish table in prompt, but has 68K price. I'll place it here or Main People Favourite. The prompt literally put it after Hash Brown. I'll keep it as Choice of Side Dish or maybe it's a standalone main. I'll keep it here as requested.
+  // ==========================================
+  // 05. PASTA
+  // ==========================================
+  {
+    id: "pasta-carbonara",
+    name: "Pasta Carbonara",
+    category: "Pasta",
+    price: "69K",
+    description: "Saus krim, smoked beef/beef sausage dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+  },
+  {
+    id: "pasta-aglio-olio",
+    name: "Aglio Olio",
+    category: "Pasta",
+    price: "68K",
+    description: "Bawang putih, olive oil, parmesan dan chili padi. Pilihan pasta: Spaghetti atau Penne.",
+  },
+  {
+    id: "pasta-chicken-pesto",
+    name: "Chicken Pesto",
+    category: "Pasta",
+    price: "68K",
+    description: "Basil pesto, ayam dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+  },
+  {
+    id: "pasta-bolognese-beef",
+    name: "Bolognese Beef",
+    category: "Pasta",
+    price: "68K",
+    description: "Saus bolognese, minced beef dan parmesan. Pilihan pasta: Spaghetti atau Penne.",
+  },
 
-  // Main People Favourite
-  { id: "mpf1", name: "Polandian Onion Bagels", price: "58K", description: "Roti bagel, fillet ayam goreng, truffle mayo, remahan onion ring, keju asap, salad, dan kentang goreng.", category: "Menu Favorit" },
-  { id: "mpf2", name: "Fish & Chips", price: "65K", description: "Ikan dori berbalut adonan renyah, kentang goreng, lemon dressing, salsa tomat, dan salad segar.", category: "Menu Favorit" },
-  { id: "mpf3", name: "Rib Eyed Steak Meltique", price: "183K", description: "Potongan rib eye 200gr, kentang tumbuk, sayuran tumis, salad segar, mentega leleh, dan pilihan saus.", category: "Menu Favorit" },
-  { id: "mpf4", name: "Coffee Rub Steak", price: "185K", description: "Steak dengan baluran marinasi kopi, saus bearnaise, kentang tumbuk, sayuran tumis, salad segar, dan pilihan saus.", category: "Menu Favorit" },
-  { id: "mpf5", name: "Teishoku Curry Rice", price: "65K", description: "Ayam goreng katsu, saus kari homemade, keripik nori goreng, nasi putih, dan saus keju.", category: "Menu Favorit" },
-  { id: "mpf6", name: "Beef Fat Fried Rice", price: "50K", description: "Lemak sapi marinasi, irisan daging, sambal cabai hijau, telur, emping, salsa tomat, dan nasi putih.", category: "Menu Favorit" },
-  { id: "mpf7", name: "Smoked Chicken Fried Rice", price: "48K", description: "White rice, coconut oil, red chili paste, sliced smoked chicken, egg, emping crackers, tomato salsa", category: "Menu Favorit" },
-  { id: "mpf8", name: "Classic Betawie Soup", price: "50K", description: "Soto Betawi gurih dengan santan, irisan daging, paru sapi krispi, nasi putih, sambal, jeruk nipis, dan emping.", category: "Menu Favorit" },
+  // ==========================================
+  // 06. RAMEN, SOBA & NOODLE
+  // ==========================================
+  {
+    id: "chicken-ninniku-ramen",
+    name: "Chicken Ninniku Ramen",
+    category: "Ramen, Soba & Noodle",
+    price: "50K",
+  },
+  {
+    id: "tomyam-ramen",
+    name: "Tomyam Ramen",
+    category: "Ramen, Soba & Noodle",
+    price: "47K",
+  },
+  {
+    id: "katsu-curry-ramen",
+    name: "Katsu Curry Ramen",
+    category: "Ramen, Soba & Noodle",
+    price: "46K",
+  },
+  {
+    id: "fish-nira-ramen",
+    name: "Fish Nira Ramen",
+    category: "Ramen, Soba & Noodle",
+    price: "46K",
+  },
+  {
+    id: "beef-negi-ramen",
+    name: "Beef Negi Ramen",
+    category: "Ramen, Soba & Noodle",
+    price: "49K",
+  },
+  {
+    id: "spicy-chiri-soba",
+    name: "Spicy Chiri Soba",
+    category: "Ramen, Soba & Noodle",
+    price: "46K",
+  },
+  {
+    id: "tomorokoshi-soba",
+    name: "Tomorokoshi Soba",
+    category: "Ramen, Soba & Noodle",
+    price: "46K",
+  },
+  {
+    id: "mie-goreng-sambal-roa",
+    name: "Mie Goreng Sambal Roa",
+    category: "Ramen, Soba & Noodle",
+    price: "70K",
+  },
+  {
+    id: "mie-goreng-aceh",
+    name: "Mie Goreng Aceh",
+    category: "Ramen, Soba & Noodle",
+    price: "70K",
+  },
+  {
+    id: "beef-rice-noodle",
+    name: "Beef Rice Noodle",
+    category: "Ramen, Soba & Noodle",
+    price: "55K",
+  },
 
-  // Ramen, Soba & Noodle Soup
-  { id: "rs1", name: "Beef Negi Ramen", price: "49K", description: "Kaldu ramen, mie ramen Jepang, daging sapi short plate, caisim, nori, telur rebus setengah matang, daun bawang, bawang putih, katsuobushi.", category: "Ramen, Soba & Noodle Soup" },
-  { id: "rs2", name: "Chicken Ninniku Ramen", price: "46K", description: "Ramen soup stock, Japanese ramen noodle, seared chicken, chive, nori, katsuobushi, soft boiled egg, scallion, garlic, steamed caisim", category: "Ramen, Soba & Noodle Soup" },
-  { id: "rs3", name: "Fish Nira Ramen", price: "46K", description: "Crispy chunk fried fish, steamed caisim, ramen soup stock, Japanese ramen noodle, soft boiled egg, katsuobushi, scallion, garlic", category: "Ramen, Soba & Noodle Soup" },
-  { id: "rs4", name: "Tomorokoshi Soba", price: "46K", description: "Dry soba noodle, marinated seared chicken, scallion, egg yolk, corn kernel, miso, steamed caisim, katsuobushi, nori", category: "Ramen, Soba & Noodle Soup" },
-  { id: "rs5", name: "Spicy Chiri Soba", price: "46K", description: "Minced chicken, spicy sambal miso paste, dry soba noodle, katsuobushi, steamed caisim, egg yolk, garlic, corn kernel", category: "Ramen, Soba & Noodle Soup" },
+  // ==========================================
+  // 07. NOODLE FAMILY
+  // ==========================================
+  {
+    id: "bakmi-dry-noodle",
+    name: "Bakmi Dry Noodle",
+    category: "Noodle Family",
+    price: "35K",
+    addons: [
+      { name: "Charsiu Chicken", price: "12K" },
+      { name: "Crispy Fish", price: "11K" },
+      { name: "Mushroom", price: "10K" },
+    ],
+  },
 
-  // Dessert
-  { id: "d1", name: "Dulce De Leche Banana Pizza", price: "40K", description: "Buah pisang, saus dulce de leche, kacang mede, campuran keju, disajikan dengan es krim.", category: "Dessert" },
-  { id: "d2", name: "Strawberry Pannacotta", price: "42K", description: "Vanilla pannacotta, strawberry coulis, orange, honeycomb, strawberry fruit", category: "Dessert" },
-  { id: "d3", name: "Banana Smoothies", price: "42K", description: "Fresh banana, yoghurt, fresh milk, chia seed, flax seed, coconut flakes, sunflower seed, lime", category: "Dessert" },
-  { id: "d4", name: "Pinky Smoothies", price: "53K", description: "Fresh mix berries, rolled oats, chia seed, flaxseed, coconut flakes, lemon, fresh milk, yoghurt, sunflower seed", category: "Dessert" },
-  { id: "d5", name: "Tropical Dragon Fruit", price: "48K", description: "Fresh purple dragon fruit, yoghurt, chia seed, rolled oats, flaxseed, sunflower seed, coconut flakes, fresh milk and yoghurt", category: "Dessert" },
+  // ==========================================
+  // 08. HOMEMADE PIZZA
+  // ==========================================
+  {
+    id: "beef-mushroom-pesto-pizza",
+    name: "Beef & Mushroom Pesto Pizza",
+    category: "Homemade Pizza",
+    price: "63.5K",
+    description: "Basil pesto, homemade dough, tomato sauce, mozzarella, beef topping dan mushroom.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "sambal-roa-pizza",
+    name: "Sambal Roa Pizza",
+    category: "Homemade Pizza",
+    price: "57K",
+    description: "Homemade dough, mozzarella, tomato sauce, katsuobushi dan sambal roa.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "basil-tuna-pizza",
+    name: "Basil Tuna Pizza",
+    category: "Homemade Pizza",
+    price: "57K",
+    description: "Homemade dough, mozzarella, basil leaf, tomato sauce dan tuna.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "cheesy-pizza",
+    name: "Cheesy Pizza",
+    category: "Homemade Pizza",
+    price: "57K",
+    description: "Homemade dough, mozzarella dan tomato sauce.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "grilled-chicken-pizza",
+    name: "Grilled Chicken Pizza",
+    category: "Homemade Pizza",
+    price: "57K",
+    description: "Marinated chicken, homemade dough, tomato sauce dan mozzarella.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "smoked-chicken-pizza",
+    name: "Smoked Chicken Pizza",
+    category: "Homemade Pizza",
+    price: "57K",
+    description: "Homemade dough, tomato sauce, mozzarella, smoked chicken dan BBQ sauce.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "dulce-de-leche-banana-pizza",
+    name: "Dulce De Leche Banana",
+    category: "Homemade Pizza",
+    price: "53.5K",
+    description: "Homemade dough, caramel/dulce de leche, vanilla ice cream, nuts, cinnamon dan banana.",
+    note: "Additional Extra Cheese +20K",
+  },
+  {
+    id: "grilled-sausaged-pizza",
+    name: "Grilled Sausaged Pizza",
+    category: "Homemade Pizza",
+    price: "53.5K",
+    description: "Beef cocktail sausage, homemade dough, onion, tomato sauce dan mozzarella.",
+    note: "Additional Extra Cheese +20K",
+  },
 
-  // Ice Cream
-  { id: "ic1", name: "Ice Cream Vanilla/Chocolate/Mix", price: "25K", category: "Ice Cream" },
-  { id: "ic2", name: "Ice Cream with Coconut Syrup", price: "25K", category: "Ice Cream" },
-  { id: "ic3", name: "Affogato Coffee", price: "25K", category: "Ice Cream" }, // Though there is an iced affogato too, I'll stick to prompt table
+  // ==========================================
+  // 09. NORI ROLLS
+  // ==========================================
+  {
+    id: "aburi-beef-rolls",
+    name: "Aburi Beef Rolls",
+    category: "Nori Rolls",
+    price: "56K",
+    description: "Smoked beef, Japanese rice, nori dan spicy sauce.",
+  },
+  {
+    id: "dynamite-rolls",
+    name: "Dynamite Rolls",
+    category: "Nori Rolls",
+    price: "53K",
+    description: "Minced chicken, nori, batter mixture dan cheese sauce.",
+  },
+  {
+    id: "maguro-rolls",
+    name: "Maguro Rolls",
+    category: "Nori Rolls",
+    price: "50K",
+    description: "Tuna, nori, Japanese rice, wasabi dan gari.",
+  },
+  {
+    id: "smoked-chicken-rolls",
+    name: "Smoked Chicken Rolls",
+    category: "Nori Rolls",
+    price: "45K",
+    description: "Smoked chicken, Japanese rice, wasabi, gari dan spicy sauce.",
+  },
+  {
+    id: "cheese-rolls",
+    name: "Cheese Rolls",
+    category: "Nori Rolls",
+    price: "40K",
+    description: "Cheese sauce dan minced chicken topping.",
+  },
 
-  // Signature Drinks
-  { id: "sd_d1", name: "East Meet West", price: "35K", description: "Lychee, orange, apple juice, and lime", category: "Signature Drinks" },
-  { id: "sd_d2", name: "Es Kopi Pasar Lama", price: "35K", description: "Strong coffee, condensed milk, evaporated milk, fresh milk", category: "Signature Drinks" },
-  { id: "sd_d3", name: "Supremacy Mojito", price: "35K", description: "Fresh lime, mint leaf, superfruit syrup, lemonade, mixed fruits", category: "Signature Drinks" },
-  { id: "sd_d4", name: "Space Jam Garden", price: "35K", description: "Pontianak orange and watermelon, served over ice", category: "Signature Drinks" },
-  { id: "sd_d5", name: "Bali's Sunset", price: "35K", description: "Dragon fruit and pineapple", category: "Signature Drinks" },
-  { id: "sd_d6", name: "Zero Colada", price: "35K", description: "Pineapple juice, palm and coconut sugar, lime", category: "Signature Drinks" },
-  { id: "sd_d7", name: "Next Level Coffee", price: "35K", description: "Pour-over ground coffee with fresh coconut water", category: "Signature Drinks" },
+  // ==========================================
+  // 10. SOUP
+  // ==========================================
+  {
+    id: "oxtail-soup",
+    name: "Oxtail Soup",
+    category: "Soup",
+    price: "125K",
+    description: "Disajikan dengan nasi putih dan sambal.",
+  },
+  {
+    id: "rawon-soup",
+    name: "Rawon Soup",
+    category: "Soup",
+    price: "60K",
+    description: "Disajikan dengan nasi putih dan sambal.",
+  },
+  {
+    id: "coto-makassar",
+    name: "Coto Makassar",
+    category: "Soup",
+    price: "65K",
+    description: "Disajikan dengan nasi putih dan sambal.",
+  },
+  {
+    id: "classic-soto-betawi",
+    name: "Classic Soto Betawi",
+    category: "Soup",
+    price: "66K",
+    description: "Kuah santan, irisan daging sapi, paru sapi renyah, sambal, jeruk nipis dan emping. Disajikan dengan nasi putih.",
+  },
 
-  // Hot Coffee
-  { id: "hc1", name: "Espresso", price: "20K", category: "Hot Coffee" },
-  { id: "hc2", name: "Double Espresso", price: "25K", category: "Hot Coffee" },
-  { id: "hc3", name: "Hot Americano", price: "23K", category: "Hot Coffee" },
-  { id: "hc4", name: "Hot Cafe Latte", price: "25K", category: "Hot Coffee" },
-  { id: "hc5", name: "Hot Cappuccino", price: "25K", category: "Hot Coffee" },
-  { id: "hc6", name: "Hot Long Black", price: "27K", category: "Hot Coffee" },
-  { id: "hc7", name: "Hot Machiatto", price: "25K", category: "Hot Coffee" },
+  // ==========================================
+  // 11. SALAD & VEGETABLE
+  // ==========================================
+  {
+    id: "tuna-sesame",
+    name: "Tuna Sesame",
+    category: "Salad & Vegetable",
+    price: "42K",
+  },
+  {
+    id: "imperial-caesar-salad",
+    name: "Imperial Caesar Salad",
+    category: "Salad & Vegetable",
+    price: "59K",
+  },
+  {
+    id: "caisim-with-gravy-sauce",
+    name: "Caisim with Gravy Sauce",
+    category: "Salad & Vegetable",
+    price: "35K",
+    description: "Steamed caisim, scrambled egg dan gravy sauce.",
+  },
+  {
+    id: "butter-pan-seared-mix-vegetable",
+    name: "Butter Pan Seared Mix Vegetable",
+    category: "Salad & Vegetable",
+    price: "30K",
+    description: "Wild mushroom, baby bean, baby corn dan garlic butter.",
+  },
 
-  // Iced Coffee
-  { id: "ic_c1", name: "Iced Americano", price: "25K", category: "Iced Coffee" },
-  { id: "ic_c2", name: "Iced Cafe Latte", price: "30K", category: "Iced Coffee" },
-  { id: "ic_c3", name: "Iced Cappuccino", price: "30K", category: "Iced Coffee" },
-  { id: "ic_c4", name: "Iced Long Black", price: "29K", category: "Iced Coffee" },
-  { id: "ic_c5", name: "Iced Affogato Coffee", price: "25K", category: "Iced Coffee" },
+  // ==========================================
+  // 12. SANDWICH & BURGER
+  // ==========================================
+  {
+    id: "truffle-cream-mushroom-burger",
+    name: "Truffle Cream Mushroom Burger",
+    category: "Sandwich & Burger",
+    price: "75K",
+    description: "Brioche bun, onion ring, homemade beef patty dan french fries.",
+  },
+  {
+    id: "crispy-tuna-sandwich",
+    name: "Crispy Tuna Sandwich",
+    category: "Sandwich & Burger",
+    price: "50K",
+    description: "Crispy toast, tuna filling, basil pesto, cheese sauce dan french fries.",
+  },
+  {
+    id: "croque-monsieur",
+    name: "Croque Monsieur",
+    category: "Sandwich & Burger",
+    price: "50K",
+    description: "Toast bread, crispy chicken, gravy sauce, cheese sauce, salad dan french fries.",
+  },
 
-  // Hot Tea
-  { id: "ht1", name: "Hot Lemon Tea & Honey", price: "30K", category: "Hot Tea" },
-  { id: "ht2", name: "Hot Regular Tea", price: "20K", category: "Hot Tea" },
+  // ==========================================
+  // 13. OPEN TOAST
+  // ==========================================
+  {
+    id: "cheesy-toast",
+    name: "Cheesy Toast",
+    category: "Open Toast",
+    price: "30K",
+    description: "Roti panggang dengan keju dan telur mata sapi.",
+  },
+  {
+    id: "vegetable-toast",
+    name: "Vegetable Toast",
+    category: "Open Toast",
+    price: "30K",
+    description: "Roti panggang dengan sayuran, keju dan telur mata sapi.",
+  },
+  {
+    id: "pesto-toast",
+    name: "Pesto Toast",
+    category: "Open Toast",
+    price: "30K",
+    description: "Roti panggang dengan jamur, keju, telur mata sapi dan pesto.",
+  },
+  {
+    id: "smoked-chicken-toast",
+    name: "Smoked Chicken Toast",
+    category: "Open Toast",
+    price: "30K",
+    description: "Roti panggang dengan ayam asap, saus BBQ, keju dan telur mata sapi.",
+  },
+  {
+    id: "seafood-toast",
+    name: "Seafood Toast",
+    category: "Open Toast",
+    price: "30K",
+    description: "Roti panggang dengan kani stick, baby crab, nori, keju dan telur mata sapi.",
+  },
 
-  // Iced Tea
-  { id: "it1", name: "Iced Regular Tea", price: "25K", category: "Iced Tea" },
-  { id: "it2", name: "Iced Lemon Tea", price: "25K", category: "Iced Tea" },
-  { id: "it3", name: "Iced Lychee Tea", price: "30K", category: "Iced Tea" },
-  { id: "it4", name: "Iced Black Tea with Fresh Orange Juice", price: "30K", category: "Iced Tea" },
+  // ==========================================
+  // 14. APPETIZER
+  // ==========================================
+  {
+    id: "wild-mushroom-bruschetta",
+    name: "Wild Mushroom Bruschetta",
+    category: "Appetizer",
+    price: "36K",
+    description: "Sourdough, olive oil, onion puree dan wild mushroom.",
+  },
+  {
+    id: "croissant-tuna",
+    name: "Croissant Tuna",
+    category: "Appetizer",
+    price: "50K",
+    description: "Croissant dengan tuna topping dan fresh salad.",
+  },
+  {
+    id: "korean-gimmari",
+    name: "Korean Gimmari",
+    category: "Appetizer",
+    price: "28K",
+    description: "Fried seaweed rolls.",
+  },
+  {
+    id: "truffle-fries",
+    name: "Truffle Fries",
+    category: "Appetizer",
+    price: "30K",
+    description: "French fries, truffle oil dan parsley.",
+  },
+  {
+    id: "grilled-corn-ribs",
+    name: "Grilled Corn Ribs",
+    category: "Appetizer",
+    price: "25K",
+    description: "Corn ribs dengan BBQ sauce.",
+  },
+  {
+    id: "spicy-baby-crab",
+    name: "Spicy Baby Crab",
+    category: "Appetizer",
+    price: "27K",
+    description: "Baby crab, dried chili oil dan fresh lime.",
+  },
+  {
+    id: "pempek",
+    name: "Pempek",
+    category: "Appetizer",
+    price: "56K",
+    description: "Variasi pempek kapal selam, lenjer, adaan dan crispy, disajikan dengan cuko.",
+  },
+  {
+    id: "elite-three-buns",
+    name: "Elite Three Buns",
+    category: "Appetizer",
+    price: "45K",
+    description: "Brioche mini buns dengan crusted chicken dan beberapa pilihan saus.",
+  },
+  {
+    id: "bakwan-malang",
+    name: "Bakwan Malang",
+    category: "Appetizer",
+    price: "40K",
+  },
+  {
+    id: "tekwan",
+    name: "Tekwan",
+    category: "Appetizer",
+    price: "36K",
+    description: "Clear broth dengan bihun, jamur dan fishball.",
+  },
+  {
+    id: "ngohiong-chicken",
+    name: "Ngohiong Chicken",
+    category: "Appetizer",
+    price: "30K",
+    description: "Ngohiong chicken dengan chili oil.",
+  },
+  {
+    id: "suikiaw-soup",
+    name: "Suikiaw Soup",
+    category: "Appetizer",
+    price: "25K",
+    description: "Chicken suikiaw dengan kuah kaldu ayam, minyak bawang putih goreng dan daun bawang.",
+  },
 
-  // Soft Drinks & Mineral
-  { id: "sd_m1", name: "Premium Fruit Soda", price: "30K", category: "Soft Drinks & Mineral" },
-  { id: "sd_m2", name: "Mineral Water", price: "10K", category: "Soft Drinks & Mineral" },
+  // ==========================================
+  // 15. SNACK BITES & MIX PLATTER
+  // ==========================================
+  {
+    id: "garlic-fried-casava",
+    name: "Garlic Fried Casava",
+    category: "Snack Bites & Mix Platter",
+    price: "30K",
+  },
+  {
+    id: "mix-platter-1",
+    name: "Mix Platter 1",
+    category: "Snack Bites & Mix Platter",
+    price: "52.5K",
+    description: "French fries, onion ring, crispy fish, crispy chicken dan sosis.",
+  },
+  {
+    id: "pisang-goreng",
+    name: "Pisang Goreng",
+    category: "Snack Bites & Mix Platter",
+    price: "35K",
+  },
+  {
+    id: "mix-platter-2",
+    name: "Mix Platter 2",
+    category: "Snack Bites & Mix Platter",
+    price: "100K",
+  },
+  {
+    id: "mix-fritters",
+    name: "Mix Fritters",
+    category: "Snack Bites & Mix Platter",
+    price: "30K",
+  },
+  {
+    id: "mix-platter-3",
+    name: "Mix Platter 3",
+    category: "Snack Bites & Mix Platter",
+    price: "55K",
+  },
+  {
+    id: "tempe-mendoan",
+    name: "Tempe Mendoan",
+    category: "Snack Bites & Mix Platter",
+    price: "30K",
+  },
+  {
+    id: "bala-bala",
+    name: "Bala-Bala",
+    category: "Snack Bites & Mix Platter",
+    price: "30K",
+  },
+
+  // ==========================================
+  // 16. KIDS MEALS
+  // ==========================================
+  {
+    id: "kids-paket-1",
+    name: "Paket 1 (Chicken Katsu)",
+    category: "Kids Meals",
+    price: "60K",
+  },
+  {
+    id: "kids-paket-2",
+    name: "Paket 2 (Mini Burger)",
+    category: "Kids Meals",
+    price: "60K",
+  },
+  {
+    id: "kids-paket-3",
+    name: "Paket 3 (Fried Chicken Cheese)",
+    category: "Kids Meals",
+    price: "60K",
+  },
+  {
+    id: "kids-paket-4",
+    name: "Paket 4 (Spaghetti Bolognese)",
+    category: "Kids Meals",
+    price: "60K",
+  },
+
+  // ==========================================
+  // 17. KIDS FAVOURITE
+  // ==========================================
+  {
+    id: "baked-mac-n-cheese",
+    name: "Baked Mac N Cheese",
+    category: "Kids Favourite",
+    price: "42K",
+  },
+  {
+    id: "croissant-carbonara",
+    name: "Croissant Carbonara",
+    category: "Kids Favourite",
+    price: "53K",
+  },
+  {
+    id: "fish-and-chips",
+    name: "Fish and Chips",
+    category: "Kids Favourite",
+    price: "75K",
+  },
+  {
+    id: "fried-chicken-cheese-kids",
+    name: "Fried Chicken Cheese",
+    category: "Kids Favourite",
+    price: "80K",
+  },
+  {
+    id: "teishoku-curry-rice",
+    name: "Teishoku Curry Rice",
+    category: "Kids Favourite",
+    price: "65K",
+  },
+
+  // ==========================================
+  // 18. SIDE DISH
+  // ==========================================
+  {
+    id: "steam-rice",
+    name: "Steam Rice",
+    category: "Side Dish",
+    price: "8K",
+  },
+  {
+    id: "hainan-rice",
+    name: "Hainan Rice",
+    category: "Side Dish",
+    price: "8K",
+  },
+  {
+    id: "mashed-potato",
+    name: "Mashed Potato",
+    category: "Side Dish",
+    price: "11K",
+  },
+  {
+    id: "french-fries",
+    name: "French Fries",
+    category: "Side Dish",
+    price: "15K",
+  },
+  {
+    id: "extra-sauteed-vegetable",
+    name: "Extra Sauteed Vegetable",
+    category: "Side Dish",
+    price: "15K",
+  },
+
+  // ==========================================
+  // 19. DESSERT (Untouched)
+  // ==========================================
+  {
+    id: "strawberry-pannacotta",
+    name: "Strawberry Pannacotta",
+    category: "Dessert",
+    price: "42K",
+    description: "Vanilla pannacotta, strawberry coulis, orange, honeycomb, strawberry fruit",
+  },
+  {
+    id: "banana-smoothies",
+    name: "Banana Smoothies",
+    category: "Dessert",
+    price: "42K",
+    description: "Fresh banana, yoghurt, fresh milk, chia seed, flax seed, coconut flakes, sunflower seed, lime",
+  },
+  {
+    id: "pinky-smoothies",
+    name: "Pinky Smoothies",
+    category: "Dessert",
+    price: "53K",
+    description: "Fresh mix berries, rolled oats, chia seed, flaxseed, coconut flakes, lemon, fresh milk, yoghurt, sunflower seed",
+  },
+  {
+    id: "tropical-dragon-fruit",
+    name: "Tropical Dragon Fruit",
+    category: "Dessert",
+    price: "48K",
+    description: "Fresh purple dragon fruit, yoghurt, chia seed, rolled oats, flaxseed, sunflower seed, coconut flakes, fresh milk and yoghurt",
+  },
+
+  // ==========================================
+  // 20. ICE CREAM (Untouched)
+  // ==========================================
+  {
+    id: "ice-cream-flavor",
+    name: "Ice Cream Vanilla/Chocolate/Mix",
+    category: "Ice Cream",
+    price: "25K",
+  },
+  {
+    id: "ice-cream-coconut",
+    name: "Ice Cream with Coconut Syrup",
+    category: "Ice Cream",
+    price: "25K",
+  },
+  {
+    id: "ice-cream-affogato",
+    name: "Affogato Coffee",
+    category: "Ice Cream",
+    price: "25K",
+  },
+
+  // ==========================================
+  // 21. SIGNATURE DRINKS (Untouched)
+  // ==========================================
+  {
+    id: "sd-east-meet-west",
+    name: "East Meet West",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Lychee, orange, apple juice, and lime",
+  },
+  {
+    id: "sd-es-kopi-pasar-lama",
+    name: "Es Kopi Pasar Lama",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Strong coffee, condensed milk, evaporated milk, fresh milk",
+  },
+  {
+    id: "sd-supremacy-mojito",
+    name: "Supremacy Mojito",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Fresh lime, mint leaf, superfruit syrup, lemonade, mixed fruits",
+  },
+  {
+    id: "sd-space-jam-garden",
+    name: "Space Jam Garden",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Pontianak orange and watermelon, served over ice",
+  },
+  {
+    id: "sd-balis-sunset",
+    name: "Bali's Sunset",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Dragon fruit and pineapple",
+  },
+  {
+    id: "sd-zero-colada",
+    name: "Zero Colada",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Pineapple juice, palm and coconut sugar, lime",
+  },
+  {
+    id: "sd-next-level-coffee",
+    name: "Next Level Coffee",
+    category: "Signature Drinks",
+    price: "35K",
+    description: "Pour-over ground coffee with fresh coconut water",
+  },
+
+  // ==========================================
+  // 22. HOT COFFEE (Untouched)
+  // ==========================================
+  {
+    id: "hc-espresso",
+    name: "Espresso",
+    category: "Hot Coffee",
+    price: "20K",
+  },
+  {
+    id: "hc-double-espresso",
+    name: "Double Espresso",
+    category: "Hot Coffee",
+    price: "25K",
+  },
+  {
+    id: "hc-hot-americano",
+    name: "Hot Americano",
+    category: "Hot Coffee",
+    price: "23K",
+  },
+  {
+    id: "hc-hot-cafe-latte",
+    name: "Hot Cafe Latte",
+    category: "Hot Coffee",
+    price: "25K",
+  },
+  {
+    id: "hc-hot-cappuccino",
+    name: "Hot Cappuccino",
+    category: "Hot Coffee",
+    price: "25K",
+  },
+  {
+    id: "hc-hot-long-black",
+    name: "Hot Long Black",
+    category: "Hot Coffee",
+    price: "27K",
+  },
+  {
+    id: "hc-hot-machiatto",
+    name: "Hot Machiatto",
+    category: "Hot Coffee",
+    price: "25K",
+  },
+
+  // ==========================================
+  // 23. ICED COFFEE (Untouched)
+  // ==========================================
+  {
+    id: "ic-iced-americano",
+    name: "Iced Americano",
+    category: "Iced Coffee",
+    price: "25K",
+  },
+  {
+    id: "ic-iced-cafe-latte",
+    name: "Iced Cafe Latte",
+    category: "Iced Coffee",
+    price: "30K",
+  },
+  {
+    id: "ic-iced-cappuccino",
+    name: "Iced Cappuccino",
+    category: "Iced Coffee",
+    price: "30K",
+  },
+  {
+    id: "ic-iced-long-black",
+    name: "Iced Long Black",
+    category: "Iced Coffee",
+    price: "29K",
+  },
+  {
+    id: "ic-iced-affogato-coffee",
+    name: "Iced Affogato Coffee",
+    category: "Iced Coffee",
+    price: "25K",
+  },
+
+  // ==========================================
+  // 24. HOT TEA (Untouched)
+  // ==========================================
+  {
+    id: "ht-hot-lemon-tea-honey",
+    name: "Hot Lemon Tea & Honey",
+    category: "Hot Tea",
+    price: "30K",
+  },
+  {
+    id: "ht-hot-regular-tea",
+    name: "Hot Regular Tea",
+    category: "Hot Tea",
+    price: "20K",
+  },
+
+  // ==========================================
+  // 25. ICED TEA (Untouched)
+  // ==========================================
+  {
+    id: "it-iced-regular-tea",
+    name: "Iced Regular Tea",
+    category: "Iced Tea",
+    price: "25K",
+  },
+  {
+    id: "it-iced-lemon-tea",
+    name: "Iced Lemon Tea",
+    category: "Iced Tea",
+    price: "25K",
+  },
+  {
+    id: "it-iced-lychee-tea",
+    name: "Iced Lychee Tea",
+    category: "Iced Tea",
+    price: "30K",
+  },
+  {
+    id: "it-iced-black-tea-orange",
+    name: "Iced Black Tea with Fresh Orange Juice",
+    category: "Iced Tea",
+    price: "30K",
+  },
+
+  // ==========================================
+  // 26. SOFT DRINKS & MINERAL (Untouched)
+  // ==========================================
+  {
+    id: "sd-premium-fruit-soda",
+    name: "Premium Fruit Soda",
+    category: "Soft Drinks & Mineral",
+    price: "30K",
+  },
+  {
+    id: "sd-mineral-water",
+    name: "Mineral Water",
+    category: "Soft Drinks & Mineral",
+    price: "10K",
+  },
 ];

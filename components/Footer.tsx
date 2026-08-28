@@ -1,6 +1,4 @@
-"use client";
 import { siteConfig } from "@/config/site";
-
 import Link from "next/link";
 
 export default function Footer() {
@@ -16,28 +14,28 @@ export default function Footer() {
               <div className="w-2 h-2 bg-pure-white"></div>
             </div>
             <span className="text-xs font-bold uppercase tracking-[0.4em] text-pure-white">
-              CU@CAFE
+              {siteConfig.business.brandShort}
             </span>
           </Link>
-          <p className="text-pure-white/70 text-[10px] uppercase tracking-[0.2em] font-medium mt-4">
-            Presented by Chicken Union
+          <p className="text-pure-white/60 text-xs font-light tracking-wide mt-3">
+            {siteConfig.presenter}
           </p>
         </div>
 
         <div className="mb-8 md:mb-0 flex flex-col items-center space-y-4">
-          <nav>
-            <ul className="flex flex-wrap justify-center gap-6">
-              <li><Link href="#home" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Home</Link></li>
-              <li><Link href="#menu" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Menu</Link></li>
-              <li><Link href="#fasilitas" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Fasilitas</Link></li>
-              <li><Link href="#lokasi" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Lokasi</Link></li>
+          <nav aria-label="Navigasi footer">
+            <ul className="flex flex-wrap justify-center gap-4 sm:gap-6">
+              <li><Link href="#home" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Beranda</Link></li>
+              <li><Link href="#menu" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Menu</Link></li>
+              <li><Link href="#fasilitas" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Fasilitas</Link></li>
+              <li><Link href="#lokasi" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">Lokasi</Link></li>
             </ul>
           </nav>
           <div className="flex space-x-6">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
               WhatsApp
             </a>
-            <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
+            <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white/50 rounded-sm text-[10px] uppercase tracking-[0.2em] font-medium text-pure-white/70 hover:text-pure-white transition-colors duration-200">
               Instagram
             </a>
           </div>
@@ -45,7 +43,7 @@ export default function Footer() {
 
         <div className="text-center md:text-right">
           <p className="text-pure-white/60 text-[10px] uppercase tracking-widest">
-            &copy; {new Date().getFullYear()} CU@CAFE. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.business.brandShort}. All rights reserved.
           </p>
         </div>
       </div>

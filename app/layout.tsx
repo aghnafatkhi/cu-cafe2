@@ -37,14 +37,21 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: "CU@CAFE Kota Wisata | Cafe & Casual Dining Cibubur",
     description: siteConfig.description,
-    siteName: siteConfig.name
-
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "CU@CAFE Kota Wisata",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "CU@CAFE Kota Wisata | Cafe & Casual Dining Cibubur",
-    description: siteConfig.description
-
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
 };
 
