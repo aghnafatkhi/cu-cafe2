@@ -69,7 +69,7 @@ export default function MenuHighlights() {
                 role="tab"
                 aria-selected={activeType === "Makanan"}
                 onClick={() => handleTypeChange("Makanan")}
-                className={`min-h-[38px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                className={`min-h-[44px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
                   activeType === "Makanan"
                     ? "bg-ink-black text-pure-white shadow-xs"
                     : "bg-transparent text-ink-black/70 hover:text-ink-black"
@@ -82,7 +82,7 @@ export default function MenuHighlights() {
                 role="tab"
                 aria-selected={activeType === "Minuman"}
                 onClick={() => handleTypeChange("Minuman")}
-                className={`min-h-[38px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                className={`min-h-[44px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
                   activeType === "Minuman"
                     ? "bg-ink-black text-pure-white shadow-xs"
                     : "bg-transparent text-ink-black/70 hover:text-ink-black"
