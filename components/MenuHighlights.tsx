@@ -1,7 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/config/site";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   menuData,
@@ -18,11 +18,12 @@ export default function MenuHighlights() {
   const shouldReduceMotion = useReducedMotion();
   const [activeType, setActiveType] = useState<MenuType>("Makanan");
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("Main Signature");
+  const subCategoriesRef = useRef<HTMLDivElement>(null);
 
   // Get current categories based on selected Level 1 type
   const currentCategories = activeType === "Makanan" ? FOOD_CATEGORIES : BEVERAGE_CATEGORIES;
 
-  // Handle switching Level 1 type
+  // Handle switching Level 1 type and resetting horizontal subcategory scroller
   const handleTypeChange = (type: MenuType) => {
     setActiveType(type);
     if (type === "Makanan") {
@@ -30,12 +31,18 @@ export default function MenuHighlights() {
     } else {
       setActiveCategory("Signature Drinks");
     }
+
+    if (subCategoriesRef.current) {
+      subCategoriesRef.current.scrollTo({
+        left: 0,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+    }
   };
 
   // Filter items for the active category
   const activeItems = menuData.filter((item) => item.category === activeCategory);
   const currentMeta = categoryMeta[activeCategory];
-  const activeDisplayName = CATEGORY_DISPLAY_NAMES[activeCategory] || activeCategory;
 
   return (
     <section id="menu" className="bg-warm-white py-16 md:py-24 lg:py-32 w-full text-ink-black relative">
@@ -47,46 +54,49 @@ export default function MenuHighlights() {
           <div className="w-12 h-px bg-ink-black/30 mx-auto" />
         </div>
 
-        {/* Level 1: Segmented Control (Makanan / Minuman) */}
-        <div className="flex justify-center mb-6">
-          <div 
-            className="inline-flex p-1 bg-ink-black/5 rounded-full border border-ink-black/10"
-            role="tablist"
-            aria-label="Pilihan tipe menu"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeType === "Makanan"}
-              onClick={() => handleTypeChange("Makanan")}
-              className={`min-h-[44px] px-7 py-2 text-[13px] sm:text-sm font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
-                activeType === "Makanan"
-                  ? "bg-ink-black text-pure-white shadow-sm"
-                  : "bg-transparent text-ink-black/70 hover:text-ink-black"
-              }`}
+        {/* Combined Sticky Navigation Container (Level 1 & Level 2) */}
+        <div className="sticky top-16 z-30 bg-warm-white/95 backdrop-blur-md pt-3 pb-0 -mx-6 px-6 md:mx-0 md:px-0 mb-8 border-b border-ink-black/15 shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+          
+          {/* Level 1: Compact Segmented Control (Makanan / Minuman) */}
+          <div className="flex justify-center mb-2.5">
+            <div 
+              className="inline-flex p-0.5 bg-ink-black/5 rounded-full border border-ink-black/10"
+              role="tablist"
+              aria-label="Pilihan tipe menu"
             >
-              Makanan
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeType === "Minuman"}
-              onClick={() => handleTypeChange("Minuman")}
-              className={`min-h-[44px] px-7 py-2 text-[13px] sm:text-sm font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
-                activeType === "Minuman"
-                  ? "bg-ink-black text-pure-white shadow-sm"
-                  : "bg-transparent text-ink-black/70 hover:text-ink-black"
-              }`}
-            >
-              Minuman
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeType === "Makanan"}
+                onClick={() => handleTypeChange("Makanan")}
+                className={`min-h-[38px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                  activeType === "Makanan"
+                    ? "bg-ink-black text-pure-white shadow-xs"
+                    : "bg-transparent text-ink-black/70 hover:text-ink-black"
+                }`}
+              >
+                Makanan
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeType === "Minuman"}
+                onClick={() => handleTypeChange("Minuman")}
+                className={`min-h-[38px] px-5 py-1 text-xs sm:text-[13px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black ${
+                  activeType === "Minuman"
+                    ? "bg-ink-black text-pure-white shadow-xs"
+                    : "bg-transparent text-ink-black/70 hover:text-ink-black"
+                }`}
+              >
+                Minuman
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Level 2: Editorial Sub-Category Tabs */}
-        <div className="sticky top-16 z-30 bg-warm-white/95 backdrop-blur-md pt-2 pb-0 -mx-6 px-6 md:mx-0 md:px-0 mb-8 border-b border-ink-black/15">
+          {/* Level 2: Editorial Sub-Category Tabs */}
           <div 
-            className="relative flex flex-row overflow-x-auto gap-6 sm:gap-8 items-center py-1 scroll-smooth motion-reduce:scroll-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black rounded-sm no-scrollbar"
+            ref={subCategoriesRef}
+            className="relative flex flex-row overflow-x-auto gap-5 sm:gap-7 items-center scroll-smooth motion-reduce:scroll-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black rounded-sm hide-scrollbar"
             tabIndex={0}
             aria-label="Kategori menu - geser horizontal untuk melihat kategori lainnya"
           >
@@ -98,7 +108,7 @@ export default function MenuHighlights() {
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] flex items-center shrink-0 text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer relative pb-3 pt-1 border-b-2 ${
+                  className={`min-h-[44px] flex items-center shrink-0 text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer relative pb-2.5 pt-0.5 border-b-2 ${
                     isActive
                       ? "text-ink-black border-ink-black font-semibold"
                       : "text-ink-black/55 border-transparent hover:text-ink-black/90 hover:border-ink-black/30"
